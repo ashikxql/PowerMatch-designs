@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Activity log – version 3</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/powermatch/colors_and_type.css">
+<link rel="stylesheet" href="ds/powermatch/preview/_card.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#175CD3}a:hover{color:#1849A9}
+.v3-ghost:hover{background:#F2F4F7}
+.v3-white:hover{background:#F9FAFB}
+.v3-yellow:hover{background:#E6D84E}
+.v3-opt:hover{background:#F9FAFB}
+.v3-link:hover{text-decoration:underline;text-underline-offset:3px}
+.v3-day:hover{background:#F2F4F7}
+button:focus-visible,a:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(152,162,179,0.24)}
+@media (max-width: 760px){.v3-side{display:none !important}.v3-when{display:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #FFFFFF; font-family: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #101828; -webkit-font-smoothing: antialiased;">
+
+  <nav aria-label="Main" class="v3-side" style="flex: 0 0 240px; border-right: 1px solid #EAECF0; display: flex; flex-direction: column;">
+    <a href="#" aria-label="PowerMatch home" style="height: 48px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid #EAECF0; text-decoration: none;">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M32 19.6928C32 26.4903 26.4886 32 19.6912 32C12.8953 32 7.38398 26.4886 7.38398 19.6928H7.38562C7.38399 15.6134 4.07782 7.44788 0 7.44788V7.3889C6.79746 7.3889 12.3088 12.897 12.3088 19.6945H12.3072C12.3088 23.7723 15.6134 27.0768 19.6912 27.0768C23.7706 27.0768 27.0768 23.7706 27.0768 19.6928C27.0768 15.615 23.7706 12.3088 19.6928 12.3088V12.3072C12.8954 12.3072 7.38562 6.79746 7.38562 0H7.4446C7.4446 4.07946 15.6133 7.38399 19.6928 7.38399V7.38562C26.4903 7.38562 32 12.8954 32 19.6928Z" fill="#F8E965"></path></svg>
+      <span style="margin-left: 8px; font-size: 17px; font-weight: 600; color: #101828;">PowerMatch</span>
+    </a>
+    <ul style="list-style: none; margin: 0; padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 14px;">
+      <sc-for list="{{navItems}}" as="n" hint-placeholder-count="8">
+        <li><a href="#" class="v3-ghost" aria-current="{{n.current}}" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: {{n.color}}; font-weight: {{n.weight}}; text-decoration: none; background: {{n.bg}}; margin-left: {{n.indent}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="{{n.icon}}" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{n.label}}</a></li>
+      </sc-for>
+    </ul>
+  </nav>
+
+  <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;">
+    <header style="height: 48px; border-bottom: 1px solid #EAECF0; display: flex; align-items: center; justify-content: flex-end; padding: 0 24px;">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #344054;"><span style="width: 28px; height: 28px; border-radius: 9999px; background: #EAECF0; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center;">LS</span>Las Sabir</span>
+    </header>
+
+    <main style="padding: 24px 28px 64px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; width: 100%;">
+      <ol aria-label="Breadcrumb" style="list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #344054;">
+        <li><a href="#" style="color: #344054; text-decoration: none; font-weight: 500;">Candidates</a></li>
+        <li aria-hidden="true" style="color: #98A2B3;">›</li>
+        <li aria-current="page" style="background: #F2F4F7; padding: 3px 8px; border-radius: 6px; font-weight: 500;">Jonas</li>
+      </ol>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div style="display: flex; gap: 16px; align-items: center;">
+          <div style="width: 52px; height: 52px; border-radius: 9999px; background: #F2F4F7; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#98A2B3" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0z"></path></svg></div>
+          <div>
+            <h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">Jonas</h1>
+            <div style="font-size: 13px; color: #475467;">jonas@powermatch.dk</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <button type="button" class="v3-white" style="height: 36px; min-width: 150px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 400 13px/20px Inter, sans-serif; color: #101828; display: inline-flex; align-items: center; justify-content: space-between; cursor: pointer;">Employee<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="v3-yellow" style="height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: #F8E965; font: 600 13px/20px Inter, sans-serif; color: #101828; cursor: pointer;">Match jobs</button>
+        </div>
+      </div>
+
+      <div role="tablist" aria-label="Candidate sections" style="display: flex; gap: 20px; border-bottom: 1px solid #EAECF0; overflow-x: auto;">
+        <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+          <button type="button" role="tab" aria-selected="{{tb.sel}}" style="padding: 10px 4px; border: none; border-bottom: 2px solid {{tb.line}}; margin-bottom: -1px; background: transparent; font-family: Inter, sans-serif; font-size: 14px; line-height: 20px; font-weight: {{tb.weight}}; color: {{tb.color}}; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;">
+            {{tb.label}}
+            <sc-if value="{{tb.hasCount}}" hint-placeholder-val="{{ false }}"><span style="min-width: 18px; padding: 0 6px; box-sizing: border-box; border-radius: 6px; background: #F2F4F7; color: #344054; font-size: 12px; font-weight: 500; text-align: center;">{{tb.count}}</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <div style="position: relative;">
+            <button type="button" class="v3-white" aria-expanded="{{typeOpenStr}}" aria-haspopup="true" onClick="{{toggleType}}" style="box-shadow: {{typeRing}}; transition: box-shadow 150ms ease; height: 38px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="#475467" stroke-width="2" stroke-linecap="round"></path></svg>
+              Type
+              <span style="color: #667085; font-weight: 500;">{{typeBadge}}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="transform: rotate({{typeChevron}}); transition: transform 200ms;"><path d="M6 9l6 6 6-6" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+            <sc-if value="{{typeOpen}}" hint-placeholder-val="{{ false }}">
+              <div role="group" aria-label="Activity types" style="position: absolute; z-index: 20; top: 44px; left: 0; width: 260px; background: #FFFFFF; border: 1px solid #EAECF0; border-radius: 10px; box-shadow: 0 12px 16px -4px rgba(16,24,40,0.08), 0 4px 6px -2px rgba(16,24,40,0.03); padding: 6px;">
+                <sc-for list="{{typeGroups}}" as="g" hint-placeholder-count="2">
+                  <div role="group" aria-label="{{g.label}}" style="padding-top: 6px; border-top: {{g.border}}; margin-top: {{g.gap}};">
+                    <div style="padding: 4px 8px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #667085;">{{g.label}}</div>
+                    <sc-for list="{{g.items}}" as="o" hint-placeholder-count="3">
+                      <label class="v3-opt" style="display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; font-size: 13px; color: #344054; cursor: pointer;">
+                        <input type="checkbox" checked="{{o.selected}}" onChange="{{o.pick}}" style="width: 16px; height: 16px; margin: 0; accent-color: #101828;">
+                        <span style="flex: 1 1 auto;">{{o.label}}</span>
+                        <span style="font-size: 12px; color: #667085;">{{o.count}}</span>
+                      </label>
+                    </sc-for>
+                  </div>
+                </sc-for>
+                <div style="display: flex; justify-content: space-between; border-top: 1px solid #EAECF0; margin-top: 6px; padding: 8px 2px 2px;">
+                  <button type="button" class="v3-ghost" onClick="{{clearTypes}}" style="border: none; background: transparent; padding: 6px 8px; border-radius: 6px; font: 500 13px/18px Inter, sans-serif; color: #475467; cursor: pointer;">Reset</button>
+                  <button type="button" class="v3-yellow" onClick="{{closeAll}}" style="border: none; background: #F8E965; padding: 6px 12px; border-radius: 6px; font: 600 13px/18px Inter, sans-serif; color: #101828; cursor: pointer;">Done</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position: relative;">
+            <button type="button" class="v3-white" aria-haspopup="dialog" aria-expanded="{{dateOpenStr}}" onClick="{{openDate}}" style="box-shadow: {{dateRing}}; transition: box-shadow 150ms ease; height: 38px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="color: {{dateLabelColor}};">{{dateLabel}}</span></button>
+            <sc-if value="{{dateOpen}}" hint-placeholder-val="{{ false }}">
+              <div role="dialog" aria-label="Choose date range" style="position: absolute; z-index: 20; top: 44px; left: 0; width: 600px; max-width: calc(100vw - 80px); box-sizing: border-box; background: #FFFFFF; border: 1px solid #D0D5DD; border-radius: 12px; box-shadow: 0 12px 16px -4px rgba(16,24,40,0.08), 0 4px 6px -2px rgba(16,24,40,0.03);">
+                <div style="display: flex; flex-wrap: wrap; gap: 16px 28px; padding: 16px 20px 12px;">
+                  <sc-for list="{{months}}" as="m" hint-placeholder-count="2">
+                    <div style="flex: 1 1 250px; display: flex; flex-direction: column; gap: 8px;">
+                      <div style="display: flex; align-items: center; justify-content: space-between; height: 32px;">
+                        <sc-if value="{{m.showPrev}}" hint-placeholder-val="{{ true }}"><button type="button" class="v3-ghost" aria-label="Previous month" onClick="{{prevMonth}}" style="width: 32px; height: 32px; border: none; background: transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="#101828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-if>
+                        <sc-if value="{{m.padPrev}}" hint-placeholder-val="{{ false }}"><span style="width: 32px;"></span></sc-if>
+                        <span style="font-size: 15px; font-weight: 600;">{{m.title}}</span>
+                        <sc-if value="{{m.showNext}}" hint-placeholder-val="{{ false }}"><button type="button" class="v3-ghost" aria-label="Next month" disabled="{{nextDisabled}}" onClick="{{nextMonth}}" style="width: 32px; height: 32px; border: none; background: transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{nextOpacity}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="#101828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-if>
+                        <sc-if value="{{m.padNext}}" hint-placeholder-val="{{ true }}"><span style="width: 32px;"></span></sc-if>
+                      </div>
+                      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px;">
+                        <sc-for list="{{weekdays}}" as="wd" hint-placeholder-count="7"><span style="height: 32px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #475467;">{{wd}}</span></sc-for>
+                        <sc-for list="{{m.cells}}" as="d" hint-placeholder-count="35">
+                          <span style="display: flex; justify-content: center; {{d.band}}"><button type="button" class="v3-day" aria-label="{{d.aria}}" aria-pressed="{{d.pressed}}" disabled="{{d.disabled}}" onClick="{{d.pick}}" style="width: 36px; height: 36px; border: none; border-radius: 8px; font: 400 13px/18px Inter, sans-serif; cursor: pointer; padding: 0; {{d.style}}">{{d.label}}</button></span>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #EAECF0; padding: 12px 20px; flex-wrap: wrap;">
+                  <span style="font-size: 13px; color: #475467;">{{draftLabel}}</span>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" class="v3-ghost" onClick="{{closeAll}}" style="height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: transparent; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer;">Cancel</button>
+                    <button type="button" disabled="{{applyDisabled}}" onClick="{{applyDate}}" style="height: 36px; padding: 0 16px; border: none; border-radius: 8px; font: 600 13px/20px Inter, sans-serif; cursor: pointer; {{applyStyle}}">Apply</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+          <sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="v3-ghost" onClick="{{clearAll}}" style="height: 38px; padding: 0 10px; border: none; border-radius: 8px; background: transparent; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="#344054" stroke-width="2.5" stroke-linecap="round"></path></svg>Clear filters</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}">
+          <p role="status" style="margin: -4px 0 0; font-size: 13px; line-height: 20px; color: #475467;">{{summary}}</p>
+        </sc-if>
+
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px dashed #D0D5DD; border-radius: 12px; padding: 40px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <div style="font-weight: 600; font-size: 15px;">No activity found</div>
+            <div style="font-size: 13px; color: #475467;">No activity matches these filters</div>
+            <button type="button" class="v3-white" onClick="{{clearAll}}" style="margin-top: 6px; height: 36px; padding: 0 14px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 600 13px/20px Inter, sans-serif; color: #344054; cursor: pointer;">Clear filters</button>
+          </div>
+        </sc-if>
+
+        <div aria-label="Activity log" role="region" style="display: flex; flex-direction: column; border-bottom: 1px solid #EAECF0;">
+          <sc-for list="{{days}}" as="day" hint-placeholder-count="3">
+            <section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 24px; border-top: 1px solid #EAECF0; padding: 16px 0 12px;">
+              <h2 style="flex: 0 0 160px; margin: 0; padding: 8px 0; font-size: 14px; line-height: 24px; font-weight: 600; color: #344054;">{{day.label}}</h2>
+              <div style="flex: 1 1 520px; min-width: 0;">
+                <ol style="list-style: none; margin: 0; padding: 0; position: relative;">
+                  <span aria-hidden="true" style="position: absolute; left: 12px; top: 20px; bottom: 20px; width: 1px; transform: translateX(-50%); background: #EAECF0;"></span>
+                  <sc-for list="{{day.entries}}" as="e" hint-placeholder-count="4">
+                    <li style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 8px 0;">
+                      <span style="width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 0 0 4px #FFFFFF; {{e.iconStyle}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="{{e.icon}}" stroke="{{e.fg}}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                      <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+                        <div style="display: flex; align-items: flex-start; gap: 8px;">
+                          <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; {{e.avatarStyle}}"><sc-if value="{{e.isSystem}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 32 32" aria-hidden="true"><path d="M32 19.6928C32 26.4903 26.4886 32 19.6912 32C12.8953 32 7.38398 26.4886 7.38398 19.6928H7.38562C7.38399 15.6134 4.07782 7.44788 0 7.44788V7.3889C6.79746 7.3889 12.3088 12.897 12.3088 19.6945H12.3072C12.3088 23.7723 15.6134 27.0768 19.6912 27.0768C23.7706 27.0768 27.0768 23.7706 27.0768 19.6928C27.0768 15.615 23.7706 12.3088 19.6928 12.3088V12.3072C12.8954 12.3072 7.38562 6.79746 7.38562 0H7.4446C7.4446 4.07946 15.6133 7.38399 19.6928 7.38399V7.38562C26.4903 7.38562 32 12.8954 32 19.6928Z" fill="#101828"></path></svg></sc-if><sc-if value="{{e.notSystem}}" hint-placeholder-val="{{ true }}"><span>{{e.initials}}</span></sc-if></span>
+                          <p style="flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14px; line-height: 24px; color: #475467;">
+                            <span style="font-weight: 600; color: #101828;">{{e.actor}}</span> <sc-for list="{{e.segs}}" as="sg" hint-placeholder-count="3"><span style="font-weight: {{sg.w}}; color: {{sg.c}}; text-decoration: {{sg.d}};">{{sg.t}}</span></sc-for>
+                          </p>
+                          <time style="flex-shrink: 0; font-size: 13px; line-height: 24px; color: #667085; white-space: nowrap; font-variant-numeric: tabular-nums;">{{e.when}}</time>
+                        </div>
+                        <sc-if value="{{e.hasCard}}" hint-placeholder-val="{{ false }}">
+                          <div style="border: 1px solid #EAECF0; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(16,24,40,0.04);">
+                            <sc-if value="{{e.important}}" hint-placeholder-val="{{ false }}">
+                              <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: 6px; font-size: 12px; line-height: 20px; font-weight: 600; {{e.tagStyle}}">{{e.tag}}</span>
+                            </sc-if>
+                            <sc-if value="{{e.cardTitle}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 22px; font-weight: 600; color: #101828;">{{e.cardTitle}}</span></sc-if>
+                            <sc-if value="{{e.cardText}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; line-height: 20px; color: #475467;">{{e.cardText}}</span></sc-if>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{e.isGroup}}" hint-placeholder-val="{{ false }}">
+                          <div style="border: 1px solid #EAECF0; border-radius: 12px; overflow: hidden;">
+                            <sc-for list="{{e.shownChildren}}" as="k" hint-placeholder-count="3">
+                              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 10px 16px; border-top: {{k.border}}; font-size: 13px; line-height: 20px;">
+                                <span style="flex: 0 0 170px; color: #475467;">{{k.a}}</span>
+                                <span style="flex: 1 1 220px; min-width: 0;"><sc-if value="{{k.from}}" hint-placeholder-val="{{ true }}"><span style="color: #667085; text-decoration: line-through;">{{k.from}}</span><span style="color: #98A2B3;"> → </span></sc-if><span style="color: #101828; font-weight: 500;">{{k.to}}</span></span>
+                                <sc-if value="{{k.score}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 600; color: {{k.scoreColor}};">{{k.score}}</span></sc-if>
+                              </div>
+                            </sc-for>
+                            <sc-if value="{{e.hasMore}}" hint-placeholder-val="{{ false }}">
+                              <button type="button" class="v3-ghost" aria-expanded="{{e.openStr}}" onClick="{{e.toggle}}" style="width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border: none; border-top: 1px solid #EAECF0; background: #FCFCFD; font: 600 13px/20px Inter, sans-serif; color: #175CD3; cursor: pointer; text-align: left;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="{{e.moreIcon}}" stroke="#175CD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{e.toggleLabel}}</button>
+                            </sc-if>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </li>
+                  </sc-for>
+                </ol>
+              </div>
+            </section>
+          </sc-for>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+var TODAY = '2026-12-01';
+var I = {
+  hired: 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3',
+  calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  interviewDone: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11l2 2 4-4',
+  contract: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h6',
+  contractX: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M10 12l4 4M14 12l-4 4',
+  status: 'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',
+  profile: 'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z',
+  match: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  stage: 'M3 12h4l3-9 4 18 3-9h4',
+  user: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6',
+  sms: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  activity: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  task: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
+  note: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',
+  expand: 'M7 15l5 5 5-5M7 9l5-5 5 5',
+  collapse: 'M7 20l5-5 5 5M7 4l5 5 5-5',
+  inbox: 'M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+  team: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  job: 'M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16',
+  cand: 'M14 21v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 19a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM22 22l-1.2-1.2',
+  globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'
+};
+var TONES = {
+  success: { tile: '#D1FADF', fg: '#067647' },
+  info: { tile: '#D1E9FF', fg: '#175CD3' },
+  brand: { tile: '#FBF2A1', fg: '#7A6B0C' },
+  warning: { tile: '#FEF0C7', fg: '#B54708' },
+  error: { tile: '#FEE4E2', fg: '#B42318' }
+};
+var TYPES = [
+  { key: 'hired', label: 'Hired', group: 0 }, { key: 'interview', label: 'Interviews', group: 0 }, { key: 'contract', label: 'Contracts', group: 0 }, { key: 'status', label: 'Status and stage', group: 0 },
+  { key: 'match', label: 'Matches', group: 1 }, { key: 'profile', label: 'Profile changes', group: 1 }, { key: 'other', label: 'Other', group: 1 }
+];
+function n(t) { return { t: t, w: '400', c: '#475467', d: 'none' }; }
+function b(t) { return { t: t, w: '600', c: '#101828', d: 'none' }; }
+function o(t) { return { t: t, w: '400', c: '#667085', d: 'line-through' }; }
+function job(t, c, p, s) { return { a: t, to: c + ', ' + p, score: s + '% match', hi: s >= 80 }; }
+var DATA = [
+  { date: '2026-11-27', time: '10:12', type: 'hired', tone: 'success', tag: 'Hired', icon: 'hired', actor: 'Las Sabir', segs: [n('hired Jonas as '), b('Carpenter')], cardTitle: 'Carpenter · Renow Power ApS', cardText: 'Starts 08.12.2026 · 125 DKK per hour' },
+  { date: '2026-11-27', time: '09:30', type: 'contract', tone: 'brand', tag: 'Contract sent', icon: 'contract', actor: 'Las Sabir', segs: [n('sent a contract for signing')], cardTitle: 'Carpenter – Renow Power ApS', cardText: 'Awaiting signature from Jonas' },
+  { date: '2026-11-26', time: '15:40', type: 'interview', icon: 'interviewDone', actor: 'Las Sabir', segs: [n('marked the interview with '), b('Renow Power ApS'), n(' as '), b('Completed')] },
+  { date: '2026-11-26', time: '11:00', type: 'interview', tone: 'info', tag: 'Interview booked', icon: 'calendar', actor: 'Las Sabir', segs: [n('booked an interview with '), b('Renow Power ApS')], cardTitle: 'Physical interview · Renow Power ApS', cardText: '26.11.2026, 15:00–15:30 · Vesterbrogade 45, 1620 København' },
+  { date: '2026-11-26', time: '07:00', type: 'match', icon: 'match', actor: 'System', unit: 'matches', segs: [n('matched Jonas with '), b('12 jobs')], children: [
+    job('Carpenter', 'Renow Power ApS', 'København V', 92), job('Carpenter', 'Superbase ApS', 'Herlev', 88), job('Electrician', 'Digital Wave ApS', 'Valby', 84),
+    job('Tømrer', 'Træ og Tag ApS', 'Ballerup', 81), job('Service Technician', 'Nordvolt A/S', 'Glostrup', 78), job('Montør', 'Lysbyg ApS', 'Brøndby', 74),
+    job('Carpenter', 'Byens Byg ApS', 'Frederiksberg', 72), job('Facility Technician', 'Hovedstadens Forsyning', 'Rødovre', 69), job('Carpenter', 'Køge Byg', 'Køge', 66),
+    job('Installer', 'Solcelle Partner ApS', 'Taastrup', 63), job('Driver and Fitter', 'Nordisk Kabel A/S', 'Hvidovre', 58), job('Warehouse Worker', 'Byggegrossisten A/S', 'Ishøj', 52)
+  ] },
+  { date: '2026-11-25', time: '14:45', type: 'status', tone: 'warning', tag: 'Status change', icon: 'status', actor: 'PowerMatch QA', segs: [n('changed status from '), o('CV_Ready'), n(' to '), b('Employed')] },
+  { date: '2026-11-25', time: '14:45', type: 'status', icon: 'stage', actor: 'PowerMatch QA', segs: [n('moved Jonas to the '), b('Presentation'), n(' stage for '), b('Carpenter')] },
+  { date: '2026-11-25', time: '14:45', type: 'status', tone: 'warning', tag: 'Status change', icon: 'status', actor: 'PowerMatch QA', segs: [n('changed status from '), o('Screening'), n(' to '), b('CV_Ready')] },
+  { date: '2026-11-25', time: '14:45', type: 'profile', icon: 'profile', actor: 'PowerMatch QA', unit: 'changes', segs: [n('updated '), b('6 profile fields')], children: [
+    { a: 'Key skills', from: '', to: 'New build' }, { a: 'Distance to workplace', from: 'ZERO', to: '60' }, { a: 'Hourly wage', from: 'NILL', to: '258' },
+    { a: 'Transportation modes', from: 'NONE', to: 'Company car is not a priority' }, { a: 'Own car', from: 'No', to: 'Yes' }, { a: 'Driver’s license', from: '', to: 'Passenger and van' }
+  ] },
+  { date: '2026-11-25', time: '11:20', type: 'contract', tone: 'error', tag: 'Contract withdrawn', icon: 'contractX', actor: 'Patrick Andre', segs: [n('withdrew a contract')], cardTitle: 'Electrician – Digital Wave ApS', cardText: 'Reason: Position filled internally' },
+  { date: '2026-11-20', time: '10:31', type: 'match', icon: 'match', actor: 'System', unit: 'matches', segs: [n('matched Jonas with '), b('5 jobs')], children: [
+    job('Carpenter', 'Superbase ApS', 'Herlev', 86), job('Electrician', 'Digital Wave ApS', 'Valby', 83), job('Montør', 'Lysbyg ApS', 'Brøndby', 71), job('Apprentice Carpenter', 'Træ og Tag ApS', 'Ballerup', 64), job('Driver', 'Nordisk Kabel A/S', 'Hvidovre', 55)
+  ] },
+  { date: '2026-11-20', time: '10:30', type: 'profile', icon: 'profile', actor: 'Jonas (Candidate)', unit: 'changes', segs: [n('updated '), b('3 profile fields')], children: [
+    { a: 'License', from: 'Large Moped AM', to: 'Large Moped AM, Small Car' }, { a: 'Have a car', from: 'No', to: 'Yes' }, { a: 'Hobbies', from: 'Surfing', to: 'Surfing, Oil Painting' }
+  ] },
+  { date: '2026-11-20', time: '10:12', type: 'other', icon: 'user', actor: 'Jonas (Candidate)', segs: [n('created a profile via the '), b('PowerMatch app')] },
+  { date: '2026-10-12', time: '13:10', type: 'other', icon: 'sms', actor: 'Las Sabir', segs: [n('sent an '), b('invitation to apply'), n(' by SMS')] }
+];
+DATA.forEach(function (e, i) { e.id = 'a' + i; e.seq = i; });
+var PREVIEW = 3, PERIOD_LIMIT = 6;
+var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function pad(x) { return (x < 10 ? '0' : '') + x; }
+function utc(iso) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+function shiftDate(iso, k) { var d = utc(iso); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }
+function monthShift(ym, k) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + k; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + pad(m + 1); }
+function dmy(iso) { var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+var MONDAY = shiftDate(TODAY, -((utc(TODAY).getUTCDay() + 6) % 7));
+function periodOf(iso) {
+  if (iso >= MONDAY) return { key: 'this', label: 'This week' };
+  if (iso >= shiftDate(MONDAY, -7)) return { key: 'last', label: 'Last week' };
+  var d = utc(iso);
+  return { key: iso.slice(0, 7), label: MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() };
+}
+function whenOf(e) {
+  if (e.date === TODAY) return 'Today, ' + e.time;
+  if (e.date === shiftDate(TODAY, -1)) return 'Yesterday, ' + e.time;
+  var d = utc(e.date);
+  return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()].slice(0, 3) + ', ' + e.time;
+}
+function initialsOf(name) { return name.replace(/\(.*\)/, '').trim().split(' ').map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); }
+function avatarStyle(name) {
+  if (name === 'System') return 'background: #F8E965; color: #101828;';
+  if (name.indexOf('Candidate') !== -1) return 'background: #D1E9FF; color: #175CD3;';
+  return 'background: #EAECF0; color: #344054;';
+}
+function buildMonth(ym, lo, hi0, pick) {
+  var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1;
+  var lead = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+  var dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  var total = Math.ceil((lead + dim) / 7) * 7, cells = [], hi = hi0 || lo;
+  for (var i = 0; i < total; i++) {
+    var d = new Date(Date.UTC(y, m, 1 + i - lead)), iso = d.toISOString().slice(0, 10);
+    var inMonth = d.getUTCMonth() === m, future = iso > TODAY;
+    var isEnd = !!lo && (iso === lo || iso === hi), inRange = !!lo && iso > lo && iso < hi;
+    var band = inRange ? 'background: #FEFCE9;' : (isEnd && hi !== lo ? (iso === lo ? 'background: linear-gradient(90deg, transparent 50%, #FEFCE9 50%);' : 'background: linear-gradient(90deg, #FEFCE9 50%, transparent 50%);') : '');
+    var bg = isEnd ? '#F8E965' : (iso === TODAY ? '#F2F4F7' : 'transparent');
+    cells.push({ label: String(d.getUTCDate()), aria: d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(), disabled: future, pressed: String(isEnd), band: band,
+      style: 'background: ' + (inRange ? 'transparent' : bg) + '; color: ' + (future ? '#D0D5DD' : ((inMonth || isEnd) ? '#101828' : '#667085')) + '; font-weight: ' + (isEnd ? '600' : '400') + ';' + (future ? ' cursor: default;' : ''),
+      pick: (function (v) { return function () { pick(v); }; })(iso) });
+  }
+  return { title: MONTHS[m] + ' ' + y, cells: cells };
+}
+var NAV = [['Inbox', I.inbox], ['Job interviews', I.calendar], ['Time registration', I.clock], ['Contracts', I.contract], ['Team', I.team], ['Jobs', I.job], ['Candidates', I.cand, true, true], ['Career page', I.globe]];
+var CLOSED = { typeOpen: false, dateOpen: false };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ types: [], from: '', to: '', groupOpen: {}, periodClosed: {}, periodAll: {}, view: monthShift(TODAY.slice(0, 7), -1), draftFrom: '', draftTo: '' }, CLOSED);
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var set = function (p) { self.setState(p); };
+    var types = s.types;
+    var base = DATA.filter(function (e) { return !s.from || (e.date >= s.from && e.date <= (s.to || s.from)); });
+    var filtered = base.filter(function (e) { return !types.length || types.indexOf(e.type) !== -1; })
+      .sort(function (a, c) { return (c.date + c.time).localeCompare(a.date + a.time) || a.seq - c.seq; });
+    var toggleOne = function (k) { set({ types: types.indexOf(k) === -1 ? types.concat([k]) : types.filter(function (x) { return x !== k; }) }); };
+    var typeGroups = ['Key activity', 'Other updates'].map(function (label, gi) {
+      return { label: label, border: gi ? '1px solid #EAECF0' : 'none', gap: gi ? '6px' : '0',
+        items: TYPES.filter(function (t) { return t.group === gi; }).map(function (t) {
+          return { label: t.label, selected: types.indexOf(t.key) !== -1, count: base.filter(function (e) { return e.type === t.key; }).length, pick: function () { toggleOne(t.key); } };
+        }) };
+    });
+
+    var days = [];
+    filtered.forEach(function (e) {
+      var last = days[days.length - 1];
+      if (!last || last.date !== e.date) {
+        var dd = utc(e.date);
+        var isToday = e.date === TODAY, isYday = e.date === shiftDate(TODAY, -1);
+        var fullWd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dd.getUTCDay()];
+        last = { date: e.date, label: MONTHS[dd.getUTCMonth()] + ' ' + dd.getUTCDate() + ', ' + dd.getUTCFullYear(), short: isToday ? 'Today' : (isYday ? 'Yesterday' : dd.getUTCDate() + ' ' + MONTHS[dd.getUTCMonth()].slice(0, 3)),
+          sub: (isToday || isYday ? dd.getUTCDate() + ' ' + MONTHS[dd.getUTCMonth()].slice(0, 3) + ', ' : '') + fullWd + (e.date.slice(0, 4) === TODAY.slice(0, 4) ? '' : ' ' + e.date.slice(0, 4)),
+          all: [] };
+        days.push(last);
+      }
+      var t = e.tone ? TONES[e.tone] : null, isGroup = !!e.children, open = !!s.groupOpen[e.id];
+      var kids = (e.children || []).map(function (k, i) { return { a: k.a, from: k.from || '', to: k.to, score: k.score || '', scoreColor: k.hi ? '#067647' : '#475467', border: i ? '1px solid #EAECF0' : 'none' }; });
+      var more = kids.length - PREVIEW;
+      last.all.push({
+        actor: e.actor, segs: e.segs, when: e.time,
+        initials: initialsOf(e.actor), avatarStyle: avatarStyle(e.actor), isSystem: e.actor === 'System', notSystem: e.actor !== 'System',
+        icon: I[e.icon], fg: t ? t.fg : '#475467',
+        iconStyle: t ? 'background: ' + t.tile + ';' : 'background: #F2F4F7;',
+        important: !!t, tag: e.tag || '', tagFg: t ? t.fg : '', tagStyle: t ? 'background: ' + t.tile + '; color: ' + t.fg + ';' : '',
+        hasCard: !!(e.cardTitle || e.cardText), cardTitle: e.cardTitle || '', cardText: e.cardText || '',
+        isGroup: isGroup, shownChildren: open ? kids : kids.slice(0, PREVIEW), hasMore: more > 0, openStr: String(open),
+        moreIcon: open ? I.collapse : I.expand,
+        toggleLabel: open ? 'Show fewer ' + e.unit : 'Show ' + more + ' more ' + e.unit,
+        toggle: function () { var x = Object.assign({}, s.groupOpen); x[e.id] = !x[e.id]; set({ groupOpen: x }); }
+      });
+    });
+    days.forEach(function (d) { d.entries = d.all; });
+
+    var hasFilters = types.length > 0 || !!s.from;
+    var tabsDef = [['Profile', I.user, null], ['Tasks', I.task, 1], ['Notes', I.note, 1], ['Activity', I.activity, null, true]];
+    return {
+      navItems: NAV.map(function (nv) { return { label: nv[0], icon: nv[1], indent: nv[2] ? '20px' : '0', current: nv[3] ? 'page' : 'false', bg: nv[3] ? '#F2F4F7' : 'transparent', color: nv[3] ? '#101828' : '#344054', weight: nv[3] ? '500' : '400' }; }),
+      tabs: tabsDef.map(function (t) { return { label: t[0], icon: t[1], hasCount: t[2] !== null, count: t[2], sel: String(!!t[3]), line: t[3] ? '#101828' : 'transparent', weight: t[3] ? '600' : '400', color: t[3] ? '#101828' : '#475467' }; }),
+      days: days, noResults: filtered.length === 0,
+      typeOpen: !!s.typeOpen, typeOpenStr: String(!!s.typeOpen),
+      typeRing: s.typeOpen ? '0 0 0 4px rgba(152,162,179,0.14)' : 'none',
+      typeChevron: s.typeOpen ? '180deg' : '0deg',
+      toggleType: function () { set(Object.assign({}, CLOSED, { typeOpen: !s.typeOpen })); },
+      typeGroups: typeGroups,
+      typeBadge: types.length ? types.length + '/' + TYPES.length : 'All',
+      clearTypes: function () { set({ types: [] }); },
+      closeAll: function () { set(CLOSED); },
+      hasFilters: hasFilters,
+      summary: 'Showing ' + filtered.length + ' of ' + DATA.length + ' activities',
+      clearAll: function () { set(Object.assign({}, CLOSED, { types: [], from: '', to: '' })); },
+      dateLabel: s.from ? (s.to && s.to !== s.from ? dmy(s.from) + ' – ' + dmy(s.to) : dmy(s.from)) : 'Date',
+      dateLabelColor: s.from ? '#101828' : '#344054',
+      dateOpen: !!s.dateOpen, dateOpenStr: String(!!s.dateOpen), dateRing: s.dateOpen ? '0 0 0 4px rgba(152,162,179,0.14)' : 'none',
+      openDate: function () { if (s.dateOpen) { set({ dateOpen: false }); return; } set(Object.assign({}, CLOSED, { dateOpen: true, draftFrom: s.from, draftTo: s.to })); },
+      applyDate: function () { if (s.draftFrom) set(Object.assign({}, CLOSED, { from: s.draftFrom, to: s.draftTo || s.draftFrom })); },
+      applyDisabled: !s.draftFrom,
+      applyStyle: s.draftFrom ? 'background: #F8E965; color: #101828;' : 'background: #F2F4F7; color: #98A2B3; cursor: default;',
+      draftLabel: !s.draftFrom ? 'Select a date or range' : (!s.draftTo ? dmy(s.draftFrom) + ' (pick an end date for a range)' : (s.draftTo === s.draftFrom ? dmy(s.draftFrom) : dmy(s.draftFrom) + ' – ' + dmy(s.draftTo))),
+      prevMonth: function () { set({ view: monthShift(s.view, -1) }); },
+      nextMonth: function () { if (monthShift(s.view, 1) < TODAY.slice(0, 7)) set({ view: monthShift(s.view, 1) }); },
+      nextDisabled: monthShift(s.view, 1) >= TODAY.slice(0, 7),
+      nextOpacity: monthShift(s.view, 1) >= TODAY.slice(0, 7) ? '0.3' : '1',
+      weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+      months: [s.view, monthShift(s.view, 1)].map(function (ym, i) {
+        var mm = buildMonth(ym, s.draftFrom, s.draftTo, function (iso) {
+          if (!s.draftFrom || s.draftTo) set({ draftFrom: iso, draftTo: '' });
+          else if (iso < s.draftFrom) set({ draftFrom: iso, draftTo: s.draftFrom });
+          else set({ draftTo: iso });
+        });
+        mm.showPrev = i === 0; mm.padPrev = i !== 0; mm.showNext = i === 1; mm.padNext = i !== 1;
+        return mm;
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

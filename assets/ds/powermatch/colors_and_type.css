@@ -1,0 +1,208 @@
+/* =============================================================================
+   PowerMatch Design System — Colors & Type
+   Source of truth for tokens. Extracted from the production Laravel/Vue app:
+   tailwind.config.js, resources/css/app.css, and inline component styles.
+   ========================================================================== */
+
+/* ----- Web fonts -------------------------------------------------------- */
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ===== BRAND ========================================================= */
+  /* Signature yellow — used for primary CTAs, the logo mark, the active
+     navigation glyph, and the small "pill" accents inside cards. */
+  --pm-yellow:        #F8E965;
+  --pm-yellow-dark:   #E6D84E;  /* hover/pressed yellow */
+  --pm-yellow-light:  #FBF2A1;  /* tints / highlights */
+  --pm-yellow-bg:     #FEFCE9;  /* "yellow-50" surface behind icon tiles */
+  --pm-yellow-deep:   #DACA60;  /* selected day cell, dense hover */
+
+  /* ===== NEUTRALS (Untitled-UI gray scale used throughout the app) ===== */
+  --pm-gray-25:   #FCFCFD;
+  --pm-gray-50:   #F9FAFB;
+  --pm-gray-100:  #F2F4F7;
+  --pm-gray-200:  #EAECF0;
+  --pm-gray-300:  #D0D5DD;
+  --pm-gray-400:  #98A2B3;
+  --pm-gray-500:  #667085;
+  --pm-gray-600:  #475467;
+  --pm-gray-700:  #344054;
+  --pm-gray-800:  #182230;
+  --pm-gray-900:  #101828;
+  --pm-white:     #FFFFFF;
+
+  /* ===== SEMANTIC FG/BG ================================================ */
+  --pm-fg-1:      var(--pm-gray-900);   /* headings, primary text */
+  --pm-fg-2:      var(--pm-gray-700);   /* body labels, form labels */
+  --pm-fg-3:      var(--pm-gray-600);   /* body copy */
+  --pm-fg-4:      var(--pm-gray-500);   /* tertiary / placeholder */
+  --pm-fg-on-yellow: var(--pm-gray-900);
+
+  --pm-bg-app:    var(--pm-white);
+  --pm-bg-surface:var(--pm-white);
+  --pm-bg-muted:  var(--pm-gray-50);
+  --pm-bg-sunken: var(--pm-gray-100);
+
+  --pm-border:        var(--pm-gray-300);
+  --pm-border-subtle: var(--pm-gray-200);
+  --pm-border-strong: var(--pm-gray-400);
+
+  /* ===== STATUS (recruitment workflow) ================================= */
+  /* These shades show up on candidate cards, contract statuses, todo pills.
+     Hue families come from the Vue components + Tailwind defaults the app
+     extends. */
+  --pm-success-50:  #ECFDF3;
+  --pm-success-500: #12B76A;
+  --pm-success-700: #027A48;
+
+  --pm-warning-50:  #FFFAEB;
+  --pm-warning-500: #F79009;
+  --pm-warning-700: #B54708;
+
+  --pm-error-50:    #FEF3F2;
+  --pm-error-500:   #F04438;
+  --pm-error-700:   #B42318;
+
+  --pm-info-50:     #EFF8FF;
+  --pm-info-500:    #2E90FA;
+  --pm-info-700:    #175CD3;
+
+  /* Brand-blue from the marketing/landing site */
+  --pm-blue-marketing: #082A69;
+  --pm-blue-deep:      #001A4B;
+  --pm-blue-accent:    #0F5EF7;
+
+  /* ===== RADII ========================================================= */
+  --pm-radius-xs:  4px;   /* checkbox, tiny chip */
+  --pm-radius-sm:  6px;   /* nav highlight */
+  --pm-radius-md:  8px;   /* inputs, buttons, dropdowns */
+  --pm-radius-lg:  12px;  /* cards (inner) */
+  --pm-radius-xl:  16px;  /* cards (outer) */
+  --pm-radius-2xl: 20px;  /* large surfaces */
+  --pm-radius-full: 9999px;
+
+  /* ===== SHADOWS ======================================================= */
+  --pm-shadow-xs:  0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  --pm-shadow-sm:  0 1px 3px 0 rgba(16, 24, 40, 0.10), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
+  --pm-shadow-md:  0 4px 8px -2px rgba(16, 24, 40, 0.10), 0 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --pm-shadow-lg:  0 12px 16px -4px rgba(16, 24, 40, 0.08), 0 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --pm-shadow-xl:  0 20px 24px -4px rgba(16, 24, 40, 0.08), 0 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --pm-shadow-focus: 0 0 0 4px rgba(152, 162, 179, 0.14); /* the canonical input focus ring */
+  --pm-shadow-focus-yellow: 0 0 0 4px rgba(248, 233, 101, 0.35);
+
+  /* ===== SPACING (8pt scale, named to match Tailwind 4 utilities) ====== */
+  --pm-space-1: 4px;
+  --pm-space-2: 8px;
+  --pm-space-3: 12px;
+  --pm-space-4: 16px;
+  --pm-space-5: 20px;
+  --pm-space-6: 24px;
+  --pm-space-8: 32px;
+  --pm-space-10: 40px;
+  --pm-space-12: 48px;
+  --pm-space-16: 64px;
+
+  /* ===== TYPE FAMILIES ================================================= */
+  /* Product surfaces (app, dashboard, forms): Inter.
+     Marketing / landing pages: Poppins + Montserrat. */
+  --pm-font-sans:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                     Roboto, "Helvetica Neue", sans-serif;
+  --pm-font-display: "Poppins", "Inter", -apple-system, BlinkMacSystemFont,
+                     "Segoe UI", Roboto, sans-serif;
+  --pm-font-mono:    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+                     "Liberation Mono", monospace;
+
+  /* Inter is used as a variable-ish font; the production code applies
+     `font-variation-settings: 'wght' 335` to body input text for a slightly
+     lighter feel than the standard 400. */
+  --pm-input-wght: 335;
+}
+
+/* ===== SEMANTIC TYPE TOKENS ============================================ */
+:root {
+  /* Display (marketing/hero — uses Poppins) */
+  --pm-display-1:  600 56px/1.1  var(--pm-font-display);
+  --pm-display-2:  600 44px/1.15 var(--pm-font-display);
+
+  /* App headings (Inter) */
+  --pm-h1:  600 30px/38px var(--pm-font-sans);
+  --pm-h2:  600 24px/32px var(--pm-font-sans);
+  --pm-h3:  600 20px/30px var(--pm-font-sans);
+  --pm-h4:  600 18px/28px var(--pm-font-sans);
+
+  /* Body */
+  --pm-body-lg: 400 18px/28px var(--pm-font-sans);
+  --pm-body-md: 400 16px/24px var(--pm-font-sans);
+  --pm-body-sm: 400 14px/20px var(--pm-font-sans);
+  --pm-body-xs: 400 12px/18px var(--pm-font-sans);
+
+  /* Labels */
+  --pm-label-md: 500 14px/20px var(--pm-font-sans); /* form labels */
+  --pm-label-sm: 500 12px/18px var(--pm-font-sans); /* chips / badges */
+
+  /* Buttons */
+  --pm-btn-md: 600 14px/20px var(--pm-font-sans);
+}
+
+/* ===== BASE ELEMENT MAPPING ============================================
+   Apply to a wrapper or the page when you want the design-system defaults.
+   Components in ui_kits use these via the CSS variables, not via these
+   element selectors (so they nest safely).
+   ====================================================================== */
+body {
+  font-family: var(--pm-font-sans);
+  color: var(--pm-fg-1);
+  background: var(--pm-bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 { font: var(--pm-h1); color: var(--pm-fg-1); margin: 0; }
+h2 { font: var(--pm-h2); color: var(--pm-fg-1); margin: 0; }
+h3 { font: var(--pm-h3); color: var(--pm-fg-1); margin: 0; }
+h4 { font: var(--pm-h4); color: var(--pm-fg-1); margin: 0; }
+p  { font: var(--pm-body-md); color: var(--pm-fg-3); margin: 0; }
+small { font: var(--pm-body-sm); color: var(--pm-fg-4); }
+
+::placeholder { color: var(--pm-gray-500); }

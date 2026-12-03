@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Candidate activity log</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/powermatch/colors_and_type.css">
+<link rel="stylesheet" href="ds/powermatch/preview/_card.css">
+<script src="ds/powermatch/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#175CD3}a:hover{color:#1849A9}
+.pm-ghost:hover{background:#F2F4F7}
+.pm-btn-white:hover{background:#F9FAFB}
+.pm-btn-yellow:hover{background:#E6D84E}
+.pm-opt:hover{background:#F9FAFB}
+.pm-day:hover{background:#F2F4F7}
+.pm-link:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width: 760px){.pm-side{display:none !important}}
+.pm-side{overflow:visible}
+.pm-logo-icon{display:none}
+.pm-collapsed:not(:hover):not(:has(:focus-visible)) .pm-logo-full{display:none}
+.pm-collapsed:not(:hover):not(:has(:focus-visible)) .pm-logo-icon{display:block}
+.pm-side{transition:flex-basis 200ms cubic-bezier(0.4,0,0.2,1),margin-right 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms ease !important}
+.pm-side li > a{white-space:nowrap;overflow:hidden}
+.pm-collapsed:hover,.pm-collapsed:has(:focus-visible){flex-basis:240px !important;margin-right:-172px;box-shadow:12px 0 24px -6px rgba(16,24,40,0.12)}
+.pm-collapsed:not(:hover):not(:has(:focus-visible)) > a{justify-content:center;padding:0 !important}
+.pm-collapsed:not(:hover):not(:has(:focus-visible)) li > a{font-size:0;gap:0 !important;justify-content:center;padding:0 !important}
+.pm-collapsed:not(:hover):not(:has(:focus-visible)) li > a > svg + svg{display:none}
+.pm-collapsed:not(:hover):not(:has(:focus-visible)) ul ul{margin:2px 0 !important;padding:0 !important;border-left:none !important}
+input:focus{outline:none}
+.pm-search:focus-within{box-shadow:0 0 0 4px rgba(152,162,179,0.14)}
+button:focus-visible,a:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(152,162,179,0.24)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #FFFFFF; font-family: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #101828; -webkit-font-smoothing: antialiased;">
+
+  <nav aria-label="Main" class="pm-side {{navClass}}" style="flex: 0 0 {{navW}}; position: relative; z-index: 5; border-right: 1px solid #EAECF0; display: flex; flex-direction: column; background: #FFFFFF; transition: flex-basis 200ms cubic-bezier(0.4, 0, 0.2, 1);">
+    <button type="button" class="pm-btn-white" onClick="{{toggleNav}}" aria-label="{{navLabel}}" aria-expanded="{{navExpandedStr}}" title="{{navLabel}}" style="position: absolute; top: 10px; right: -14px; width: 28px; height: 28px; border-radius: 9999px; border: 1px solid #EAECF0; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16,24,40,0.06); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="transform: rotate({{navChevron}}); transition: transform 200ms;"><path d="M15 18l-6-6 6-6" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <a href="#" style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #EAECF0; text-decoration: none; color: #101828;">
+      <svg class="pm-logo-full" width="134" height="28" viewBox="0 0 153 32" fill="none" role="img" aria-label="PowerMatch"><path d="M32 19.6928C32 26.4903 26.4886 32 19.6912 32C12.8953 32 7.38398 26.4886 7.38398 19.6928H7.38562C7.38399 15.6134 4.07782 7.44788 0 7.44788V7.3889C6.79746 7.3889 12.3088 12.897 12.3088 19.6945H12.3072C12.3088 23.7723 15.6134 27.0768 19.6912 27.0768C23.7706 27.0768 27.0768 23.7706 27.0768 19.6928C27.0768 15.615 23.7706 12.3088 19.6928 12.3088V12.3072C12.8954 12.3072 7.38562 6.79746 7.38562 0H7.4446C7.4446 4.07946 15.6133 7.38399 19.6928 7.38399V7.38562C26.4903 7.38562 32 12.8954 32 19.6928Z" fill="#F8E965"></path><path d="M129.192 13.6875H131.892V16.1494H129.192V20.0498C129.192 20.519 129.333 20.881 129.618 21.1348C129.907 21.3903 130.287 21.5176 130.759 21.5176C131.136 21.5176 131.514 21.4444 131.892 21.2949V23.6172C131.556 23.7232 131.199 23.8139 130.821 23.8887C130.444 23.9617 130.068 24 129.695 24C129.262 24 128.85 23.9458 128.458 23.8398C128.07 23.7321 127.723 23.5518 127.415 23.291C127.107 23.0268 126.862 22.679 126.681 22.248C126.499 21.8135 126.408 21.2743 126.408 20.6348V16.1494H124.981V14.2852L126.408 13.6875V11.4619H129.192V13.6875ZM53.9131 13.4023C54.6265 13.4023 55.2983 13.5396 55.9277 13.8125C56.5605 14.0871 57.1114 14.4623 57.5781 14.9385C58.0484 15.4113 58.421 15.9661 58.6973 16.6006C58.9717 17.2315 59.1093 17.9078 59.1094 18.6309C59.1094 19.3506 58.9718 20.0276 58.6973 20.6621C58.421 21.2983 58.0484 21.8514 57.5781 22.3242C57.1114 22.7969 56.5605 23.1721 55.9277 23.4502C55.2983 23.7231 54.6265 23.8604 53.9131 23.8604C53.1892 23.8603 52.5109 23.7231 51.8779 23.4502C51.2486 23.1721 50.6978 22.7969 50.2275 22.3242C49.7555 21.8514 49.3829 21.2983 49.1084 20.6621C48.8321 20.0276 48.6953 19.3506 48.6953 18.6309C48.6954 17.9078 48.8322 17.2315 49.1084 16.6006C49.3829 15.9661 49.7555 15.4113 50.2275 14.9385C50.6978 14.4623 51.2486 14.0871 51.8779 13.8125C52.5109 13.5396 53.1892 13.4024 53.9131 13.4023ZM82.2354 13.4023C82.9852 13.4024 83.6689 13.5529 84.2842 13.8535C84.9032 14.156 85.4348 14.5494 85.8789 15.0361C86.3265 15.5229 86.6694 16.0843 86.9072 16.7188C87.1485 17.355 87.2705 18.0053 87.2705 18.6729C87.2705 19.0726 87.216 19.4985 87.1094 19.9521H79.9824C80.2482 20.4076 80.6283 20.7918 81.123 21.1064C81.6213 21.4176 82.1596 21.5732 82.7383 21.5732C83.3152 21.5732 83.8223 21.5274 84.2559 21.4336C84.6929 21.3415 85.1094 21.2217 85.501 21.0723L86.4248 22.7754C85.93 23.1231 85.3628 23.3925 84.7246 23.582C84.0847 23.7663 83.4047 23.8603 82.6826 23.8604C81.8889 23.8604 81.1512 23.7231 80.4658 23.4502C79.7804 23.1721 79.1803 22.802 78.668 22.3379C78.1592 21.8702 77.7553 21.3155 77.458 20.6758C77.1643 20.0325 77.0176 19.3506 77.0176 18.6309C77.0176 17.9219 77.1504 17.2529 77.416 16.6221C77.6853 15.9876 78.0596 15.4328 78.5352 14.96C79.0142 14.4837 79.5699 14.1043 80.1992 13.8262C80.8322 13.5445 81.5115 13.4023 82.2354 13.4023ZM118.334 13.4023C118.977 13.4023 119.567 13.5046 120.104 13.708C120.639 13.9079 121.083 14.2281 121.433 14.668L121.719 13.6875H124.111V23.6172H121.719L121.433 22.5537C121.044 23.0786 120.579 23.4279 120.033 23.6035C119.488 23.7738 118.921 23.8604 118.334 23.8604C117.621 23.8603 116.965 23.723 116.369 23.4502C115.771 23.172 115.251 22.7971 114.809 22.3242C114.365 21.8514 114.018 21.2983 113.767 20.6621C113.518 20.0276 113.396 19.3506 113.396 18.6309C113.397 17.9078 113.518 17.2315 113.767 16.6006C114.018 15.9661 114.365 15.4113 114.809 14.9385C115.251 14.4621 115.771 14.0872 116.369 13.8125C116.965 13.5396 117.621 13.4024 118.334 13.4023ZM137.728 13.4023C138.548 13.4023 139.308 13.5761 140.008 13.9238C140.707 14.2715 141.297 14.7473 141.777 15.3486L139.847 16.8301C139.455 16.4687 139.101 16.2182 138.784 16.0791C138.471 15.9365 138.119 15.8633 137.728 15.8633C137.392 15.8633 137.077 15.9442 136.783 16.1006C136.49 16.2535 136.231 16.4599 136.007 16.7188C135.787 16.9795 135.612 17.2822 135.482 17.6299C135.357 17.9776 135.294 18.3519 135.294 18.75C135.294 19.1531 135.357 19.5202 135.482 19.8486C135.612 20.1735 135.787 20.4515 136.007 20.6826C136.231 20.9155 136.49 21.0986 136.783 21.2324C137.077 21.368 137.392 21.4336 137.728 21.4336C138.147 21.4336 138.555 21.3397 138.952 21.1484C139.347 20.9537 139.686 20.6825 139.966 20.335L141.68 22.0176C141.208 22.5791 140.631 23.0266 139.945 23.3604C139.26 23.6941 138.52 23.8604 137.728 23.8604C137.004 23.8603 136.325 23.7231 135.692 23.4502C135.063 23.1721 134.512 22.7969 134.042 22.3242C133.57 21.8514 133.197 21.2983 132.923 20.6621C132.647 20.0276 132.51 19.3506 132.51 18.6309C132.51 17.9078 132.647 17.2315 132.923 16.6006C133.197 15.9661 133.57 15.4113 134.042 14.9385C134.512 14.4623 135.063 14.0871 135.692 13.8125C136.325 13.5396 137.004 13.4024 137.728 13.4023ZM44.1689 9.41699C44.7319 9.41702 45.2621 9.52847 45.7568 9.75098C46.255 9.97001 46.6888 10.2695 47.0576 10.6484C47.4247 11.0291 47.7166 11.4758 47.9316 11.9902C48.1449 12.5048 48.2529 13.0579 48.2529 13.6455C48.2529 14.2294 48.1448 14.7786 47.9316 15.293C47.7166 15.8075 47.4248 16.26 47.0576 16.6494C46.6887 17.0353 46.2551 17.338 45.7568 17.5605C45.2621 17.7796 44.7319 17.8867 44.1689 17.8867H41.042V23.6172H38V9.41699H44.1689ZM64.8555 20.8711L66.8701 13.6875H69.1846L71.1992 20.9121L73.29 13.6875H76.1514L73.1504 23.6172H69.626L68.1777 18.833L68.0381 17.4072L67.877 18.833L66.4219 23.6172H62.918L59.918 13.6875H62.7783L64.8555 20.8711ZM94.5869 13.4229C95.0431 13.4229 95.5727 13.5044 96.1738 13.666L95.915 16.1279C95.7648 16.1001 95.6163 16.0651 95.4678 16.0234C95.3455 16.0009 95.2109 15.98 95.0625 15.9609C94.9174 15.9383 94.7837 15.9258 94.6631 15.9258C94.2332 15.9258 93.8347 15.9866 93.4678 16.1064C93.0988 16.2281 92.7781 16.3953 92.5088 16.6074C92.2379 16.8212 92.021 17.0792 91.8584 17.3799C91.6995 17.6821 91.6212 18.0052 91.6211 18.3525V23.6172H88.8447V13.6865H91.3623L91.6211 15.0635C91.7557 14.8515 91.91 14.6501 92.083 14.459C92.2595 14.2644 92.469 14.0904 92.7119 13.9375C92.9532 13.7811 93.2294 13.6554 93.5371 13.5615C93.8448 13.4694 94.1952 13.4229 94.5869 13.4229ZM104.553 15.9678L109.33 9.41699H112.211V23.6172H109.169V14.2432L105.763 18.9932H103.329L99.8809 14.3828V23.6172H96.8174V9.41699H99.7197L104.553 15.9678ZM145.607 14.4453C145.957 14.1115 146.356 13.8537 146.804 13.6729C147.255 13.4922 147.769 13.4014 148.342 13.4014C149.003 13.4014 149.618 13.5396 150.188 13.8125C150.757 14.0871 151.248 14.4623 151.664 14.9385C152.084 15.4113 152.409 15.966 152.644 16.6006C152.881 17.2316 153 17.9078 153 18.6309V23.6172H150.279V21.7949C150.279 21.2856 150.281 20.7625 150.286 20.2236C150.295 19.6813 150.3 19.2189 150.3 18.833C150.3 18.4576 150.239 18.0924 150.118 17.7344C149.996 17.3728 149.829 17.0559 149.615 16.7812C149.4 16.5031 149.148 16.2811 148.859 16.1143C148.569 15.9474 148.265 15.8633 147.943 15.8633C147.636 15.8633 147.338 15.9224 147.055 16.0371C146.775 16.1484 146.527 16.3156 146.313 16.5381C146.099 16.7571 145.925 17.0316 145.796 17.3652C145.67 17.699 145.607 18.0941 145.607 18.5479V23.6172H142.803V9H145.607V14.4453ZM53.9131 15.8633C53.5774 15.8633 53.2625 15.9441 52.9688 16.1006C52.6752 16.2535 52.4161 16.4598 52.1924 16.7188C51.9721 16.9795 51.7974 17.2822 51.668 17.6299C51.5421 17.9776 51.4795 18.3519 51.4795 18.75C51.4795 19.1531 51.5421 19.5202 51.668 19.8486C51.7973 20.1735 51.9722 20.4515 52.1924 20.6826C52.4162 20.9156 52.675 21.0986 52.9688 21.2324C53.2625 21.368 53.5774 21.4336 53.9131 21.4336C54.2488 21.4336 54.5603 21.368 54.8506 21.2324C55.139 21.0986 55.392 20.9155 55.6123 20.6826C55.8361 20.4514 56.0118 20.1736 56.1377 19.8486C56.267 19.5202 56.333 19.1531 56.333 18.75C56.333 18.3519 56.2671 17.9776 56.1377 17.6299C56.0118 17.2822 55.8361 16.9795 55.6123 16.7188C55.3922 16.46 55.1388 16.2535 54.8506 16.1006C54.5603 15.9441 54.2488 15.8633 53.9131 15.8633ZM118.712 15.8633C118.352 15.8633 118.014 15.9382 117.697 16.0859C117.379 16.2354 117.1 16.4327 116.858 16.6777C116.621 16.9246 116.433 17.2182 116.299 17.5605C116.163 17.8994 116.096 18.2556 116.096 18.6309C116.096 19.0167 116.162 19.3752 116.299 19.709C116.433 20.0427 116.621 20.3347 116.858 20.585C117.1 20.8318 117.379 21.029 117.697 21.1768C118.014 21.3211 118.352 21.3916 118.712 21.3916C119.439 21.3916 120.055 21.1696 120.559 20.7246C121.062 20.2761 121.321 19.5907 121.335 18.6729C121.335 18.1497 121.262 17.7113 121.118 17.3584C120.978 17.0075 120.791 16.7229 120.559 16.5039C120.324 16.2814 120.049 16.1192 119.732 16.0166C119.414 15.9159 119.075 15.8633 118.712 15.8633ZM82.2354 15.8633C81.6986 15.8633 81.2105 16.0447 80.7734 16.4062C80.3399 16.7678 80.0406 17.2369 79.8779 17.8105H84.5146C84.3503 17.237 84.0618 16.7678 83.6475 16.4062C83.2314 16.0448 82.7615 15.8634 82.2354 15.8633ZM41.042 15.126H43.7627C44.1544 15.126 44.4923 14.9839 44.7773 14.6953C45.0658 14.4085 45.2109 14.0591 45.2109 13.6455C45.2109 13.2422 45.0658 12.8996 44.7773 12.6162C44.4923 12.3294 44.1544 12.1846 43.7627 12.1846H41.042V15.126Z" fill="#000000"></path></svg>
+      <svg class="pm-logo-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" role="img" aria-label="PowerMatch"><path d="M32 19.6928C32 26.4903 26.4886 32 19.6912 32C12.8953 32 7.38398 26.4886 7.38398 19.6928H7.38562C7.38399 15.6134 4.07782 7.44788 0 7.44788V7.3889C6.79746 7.3889 12.3088 12.897 12.3088 19.6945H12.3072C12.3088 23.7723 15.6134 27.0768 19.6912 27.0768C23.7706 27.0768 27.0768 23.7706 27.0768 19.6928C27.0768 15.615 23.7706 12.3088 19.6928 12.3088V12.3072C12.8954 12.3072 7.38562 6.79746 7.38562 0H7.4446C7.4446 4.07946 15.6133 7.38399 19.6928 7.38399V7.38562C26.4903 7.38562 32 12.8954 32 19.6928Z" fill="#F8E965"></path></svg>
+    </a>
+    <ul style="list-style: none; margin: 0; padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 14px;">
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Inbox<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li>
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Job interviews</a></li>
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Time registration</a></li>
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Pay</a></li>
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h3" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Contracts</a></li>
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 14h8" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Invoicing</a></li>
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Team<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li>
+      <li>
+        <a href="#" class="pm-ghost" aria-expanded="true" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Jobs<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 15l-6-6-6 6" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        <ul style="list-style: none; margin: 2px 0 2px 19px; padding: 0 0 0 12px; border-left: 1px solid #EAECF0; display: flex; flex-direction: column; gap: 2px;">
+          <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Jobs</a></li>
+          <li><a href="#" aria-current="page" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #101828; font-weight: 500; text-decoration: none; background: #F2F4F7;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 21v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 19a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM22 22l-1.2-1.2" stroke="#344054" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Candidates</a></li>
+        </ul>
+      </li>
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v6M12 9a2 2 0 1 0 0-4M5 15v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2M12 11v4M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Power Journey</a></li>
+      <li><a href="#" class="pm-ghost" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; color: #344054; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#475467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Career page</a></li>
+    </ul>
+  </nav>
+
+  <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;">
+    <header style="height: 48px; border-bottom: 1px solid #EAECF0; display: flex; align-items: center; justify-content: flex-end; gap: 20px; padding: 0 24px;">
+      <div style="position: relative;">
+        <button type="button" aria-label="Tasks, {{openTaskCount}} upcoming" aria-haspopup="dialog" aria-expanded="{{tasksOpenStr}}" onClick="{{toggleTasksPanel}}" class="pm-ghost" style="position: relative; width: 34px; height: 34px; border: none; background: {{tasksBtnBg}}; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 12l3 3 5-5" stroke="#344054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <sc-if value="{{hasOpenTasks}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 1px; right: 1px; min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box; border-radius: 9999px; background: #F04438; color: #FFFFFF; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center;">{{openTaskCount}}</span></sc-if>
+        </button>
+        <sc-if value="{{tasksOpen}}" hint-placeholder-val="{{ false }}">
+          <div role="dialog" aria-label="Tasks" style="position: absolute; z-index: 30; top: 44px; right: -8px; width: 380px; max-width: calc(100vw - 32px); background: #FFFFFF; border: 1px solid #EAECF0; border-radius: 12px; box-shadow: 0 12px 16px -4px rgba(16,24,40,0.08), 0 4px 6px -2px rgba(16,24,40,0.03); overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 16px 6px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <h2 style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: #344054;">Tasks</h2>
+                <span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border: 1px solid #D0D5DD; border-radius: 9999px; background: #F9FAFB; font-size: 12px; font-weight: 600; color: #344054; display: inline-flex; align-items: center; justify-content: center;">{{openTaskCount}}</span>
+              </div>
+              <button type="button" class="pm-link" onClick="{{addTaskFromPanel}}" style="border: none; background: transparent; padding: 0; font: 600 14px/20px Inter, sans-serif; color: #175CD3; cursor: pointer;">Add task</button>
+            </div>
+            <div role="tablist" aria-label="Task lists" style="display: flex; align-items: center; gap: 20px; padding: 0 16px; border-bottom: 1px solid #EAECF0;">
+              <sc-for list="{{panelTabs}}" as="pt" hint-placeholder-count="2">
+                <button type="button" role="tab" aria-selected="{{pt.selStr}}" onClick="{{pt.pick}}" style="padding: 10px 4px; border: none; border-bottom: 2px solid {{pt.line}}; margin-bottom: -1px; background: transparent; font-family: Inter, sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; color: {{pt.color}}; cursor: pointer; white-space: nowrap;">{{pt.label}}</button>
+              </sc-for>
+              <button type="button" class="pm-ghost" style="margin-left: auto; height: 30px; padding: 0 6px; border: none; border-radius: 6px; background: transparent; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="#475467" stroke-width="2" stroke-linecap="round"></path></svg>Filters</button>
+            </div>
+            <sc-if value="{{panelMine}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; justify-content: space-between; padding: 10px 16px; background: #F9FAFB; font-size: 13px; font-weight: 500; color: #475467;"><span>Upcoming</span><span>{{openTaskCount}}</span></div>
+              <sc-if value="{{noOpenTasks}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 20px 16px; font-size: 13px; color: #667085; text-align: center;">No upcoming tasks</p>
+              </sc-if>
+              <div style="max-height: 360px; overflow-y: auto;">
+                <sc-for list="{{panelTasks}}" as="pk" hint-placeholder-count="1">
+                  <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-top: {{pk.border}};">
+                    <input type="checkbox" aria-label="{{pk.aria}}" onChange="{{pk.toggle}}" style="width: 16px; height: 16px; margin: 2px 0 0; accent-color: #101828; flex-shrink: 0;">
+                    <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+                      <span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #344054;">{{pk.title}}</span>
+                      <sc-if value="{{pk.desc}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 20px; color: #475467;">{{pk.desc}}</span></sc-if>
+                      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;">
+                        <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px 0 3px; border: 1px solid #EAECF0; border-radius: 9999px; background: #F9FAFB; font-size: 12px; color: #344054;"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 9999px; background: #EFF8FF; border: 1px solid #B2DDFF; box-sizing: border-box; color: #175CD3; font-size: 8px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;">J</span>Jonas</span>
+                        <sc-if value="{{pk.company}}" hint-placeholder-val="{{ false }}">
+                          <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 1px solid #EAECF0; border-radius: 9999px; background: #F9FAFB; font-size: 12px; color: #344054;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 13h.01M9 17h.01" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{pk.company}}</span>
+                        </sc-if>
+                      </div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#D0D5DD" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 22V4a1 1 0 0 1 1-1h13l-3 5 3 5H6v9z"></path></svg>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{panelAssigned}}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 24px 16px; font-size: 13px; color: #667085; text-align: center;">No assigned tasks</p>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <button type="button" aria-label="Notifications, 1 unread" class="pm-ghost" style="position: relative; width: 32px; height: 32px; border: none; background: transparent; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="#344054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="position: absolute; top: 2px; right: 2px; min-width: 14px; height: 14px; border-radius: 9999px; background: #F04438; color: #FFFFFF; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center;">1</span></button>
+      <button type="button" class="pm-ghost" style="display: flex; align-items: center; gap: 8px; border: none; background: transparent; padding: 4px 6px; border-radius: 8px; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer;"><span style="width: 28px; height: 28px; border-radius: 9999px; background: #EAECF0; color: #344054; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center;">LS</span>Las Sabir<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    </header>
+
+    <main style="padding: 24px 28px 64px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; width: 100%;">
+      <ol aria-label="Breadcrumb" style="list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #344054; flex-wrap: wrap;">
+        <li style="display: flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></li>
+        <li aria-hidden="true" style="color: #98A2B3;">›</li>
+        <li><a href="#" style="color: #344054; text-decoration: none; font-weight: 500;">Candidates</a></li>
+        <li aria-hidden="true" style="color: #98A2B3;">›</li>
+        <li aria-current="page" style="background: #F2F4F7; padding: 3px 8px; border-radius: 6px; font-weight: 500;">{{candName}}</li>
+      </ol>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div style="display: flex; gap: 16px; align-items: center;">
+          <div style="width: 52px; height: 52px; border-radius: 9999px; background: #F2F4F7; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#98A2B3" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0z"></path></svg></div>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">{{candName}}</h1>
+            <div style="font-size: 13px; color: #475467;">{{candEmail}}</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="position: relative;">
+            <button type="button" class="pm-btn-white" aria-haspopup="listbox" aria-expanded="{{statusOpenStr}}" aria-label="Candidate status: {{status}}" onClick="{{toggleStatus}}" style="height: 36px; min-width: 168px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 400 13px/20px Inter, sans-serif; color: #101828; cursor: pointer; display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: {{statusRing}};">{{status}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="transform: rotate({{statusChevron}}); transition: transform 200ms;"><path d="M6 9l6 6 6-6" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            <sc-if value="{{statusOpen}}" hint-placeholder-val="{{ false }}">
+              <div role="listbox" aria-label="Candidate status" style="position: absolute; z-index: 20; top: 42px; left: 0; width: 100%; min-width: 168px; box-sizing: border-box; max-height: 220px; overflow-y: auto; background: #FFFFFF; border: 1px solid #EAECF0; border-radius: 10px; box-shadow: 0 12px 16px -4px rgba(16,24,40,0.08), 0 4px 6px -2px rgba(16,24,40,0.03); padding: 4px;">
+                <sc-for list="{{statusOptions}}" as="so" hint-placeholder-count="5">
+                  <button type="button" role="option" aria-selected="{{so.selStr}}" class="pm-opt" onClick="{{so.pick}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 38px; padding: 0 12px; border: none; border-radius: 6px; font: 400 13px/20px Inter, sans-serif; color: #101828; cursor: pointer; text-align: left; {{so.bg}}">
+                    {{so.label}}
+                    <sc-if value="{{so.selected}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#475467" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <button type="button" class="pm-btn-yellow" style="height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: #F8E965; font: 600 13px/20px Inter, sans-serif; color: #101828; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Match jobs</button>
+        </div>
+      </div>
+
+      <div role="tablist" aria-label="Candidate sections" style="display: flex; gap: 24px; border-bottom: 1px solid #EAECF0; overflow-x: auto;">
+        <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+          <button type="button" role="tab" aria-selected="{{tb.selStr}}" onClick="{{tb.pick}}" style="padding: 10px 6px; border: none; border-bottom: 2px solid {{tb.line}}; margin-bottom: -1px; background: transparent; font-family: Inter, sans-serif; font-size: 14px; line-height: 20px; font-weight: {{tb.weight}}; color: {{tb.color}}; cursor: pointer; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center;">
+            {{tb.label}}
+            <sc-if value="{{tb.hasCount}}" hint-placeholder-val="{{ false }}"><span style="background: #F2F4F7; color: #344054; font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 9999px;">{{tb.count}}</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <sc-for list="{{profileSections}}" as="sec" hint-placeholder-count="3">
+            <section aria-labelledby="{{sec.hid}}" style="border: 1px solid #EAECF0; border-radius: 12px; background: #FFFFFF; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 32px;">
+              <div style="flex: 0 0 220px; display: flex; align-items: flex-start; gap: 12px;">
+                <span style="width: 32px; height: 32px; border-radius: 8px; background: #FEFCE9; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="{{sec.icon}}" stroke="#7A6B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                <h2 id="{{sec.hid}}" style="margin: 6px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; color: #101828;">{{sec.title}}</h2>
+              </div>
+              <div style="flex: 1 1 420px; max-width: 580px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+                <p style="margin: 6px 0 0; font-size: 13px; line-height: 20px; color: #475467;">{{sec.desc}}</p>
+                <sc-if value="{{sec.open}}" hint-placeholder-val="{{ true }}">
+                  <sc-if value="{{sec.banner}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: #EFF8FF; border: 1px solid #B2DDFF; font-size: 13px; line-height: 20px; color: #175CD3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01" stroke="#175CD3" stroke-width="2" stroke-linecap="round"></path></svg>{{sec.banner}}</div>
+                  </sc-if>
+                  <sc-if value="{{sec.hasFields}}" hint-placeholder-val="{{ true }}">
+                    <div style="display: flex; flex-wrap: wrap; gap: 16px 12px;">
+                      <sc-for list="{{sec.fields}}" as="f" hint-placeholder-count="2">
+                        <div style="flex: 1 1 {{f.basis}}; min-width: 200px; display: flex; flex-direction: column; gap: 6px;">
+                          <sc-if value="{{f.isToggle}}" hint-placeholder-val="{{ false }}">
+                            <div style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 22px;">
+                              <button type="button" role="switch" id="{{f.id}}" aria-checked="{{f.checkedStr}}" aria-label="{{f.label}}" onClick="{{f.on}}" style="width: 36px; height: 20px; border-radius: 9999px; border: none; padding: 2px; cursor: pointer; background: {{f.trackBg}}; display: flex; justify-content: {{f.knobSide}}; transition: background 150ms;"><span style="width: 16px; height: 16px; border-radius: 9999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16,24,40,0.2);"></span></button>
+                              <span style="font-size: 13px; font-weight: 500; color: #344054;">{{f.label}}</span>
+                            </div>
+                          </sc-if>
+                          <sc-if value="{{f.hasLabel}}" hint-placeholder-val="{{ true }}">
+                            <label for="{{f.id}}" style="font-size: 12px; line-height: 18px; font-weight: 500; color: #344054;">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><span style="color: #F04438;"> *</span></sc-if></label>
+                          </sc-if>
+                          <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                            <input id="{{f.id}}" type="text" value="{{f.value}}" onInput="{{f.on}}" placeholder="{{f.ph}}" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid {{f.border}}; border-radius: 8px; font: 400 13px/20px Inter, sans-serif; color: #101828; background: #FFFFFF;">
+                          </sc-if>
+                          <sc-if value="{{f.isAffix}}" hint-placeholder-val="{{ false }}">
+                            <div style="height: 40px; box-sizing: border-box; display: flex; align-items: center; border: 1px solid {{f.border}}; border-radius: 8px; background: #FFFFFF; overflow: hidden;">
+                              <sc-if value="{{f.prefix}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 10px; height: 100%; display: flex; align-items: center; border-right: 1px solid #EAECF0; font-size: 13px; color: #475467; background: #F9FAFB;">{{f.prefix}}</span></sc-if>
+                              <input id="{{f.id}}" type="text" value="{{f.value}}" onInput="{{f.on}}" placeholder="{{f.ph}}" style="flex: 1 1 auto; min-width: 0; height: 100%; padding: 0 12px; border: none; font: 400 13px/20px Inter, sans-serif; color: #101828; background: transparent;">
+                              <sc-if value="{{f.suffix}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 12px; font-size: 13px; color: #475467;">{{f.suffix}}</span></sc-if>
+                            </div>
+                          </sc-if>
+                          <sc-if value="{{f.isSelect}}" hint-placeholder-val="{{ false }}">
+                            <select id="{{f.id}}" value="{{f.value}}" onChange="{{f.on}}" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid {{f.border}}; border-radius: 8px; font: 400 13px/20px Inter, sans-serif; color: {{f.selColor}}; background: #FFFFFF;">
+                              <option value="">{{f.ph}}</option>
+                              <sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for>
+                            </select>
+                          </sc-if>
+                          <sc-if value="{{f.isTextarea}}" hint-placeholder-val="{{ false }}">
+                            <textarea id="{{f.id}}" rows="5" value="{{f.value}}" onInput="{{f.on}}" placeholder="{{f.ph}}" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid {{f.border}}; border-radius: 8px; resize: vertical; font: 400 13px/21px Inter, sans-serif; color: #101828;"></textarea>
+                          </sc-if>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{sec.isRefs}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                      <div><button type="button" class="pm-link" onClick="{{addRef}}" style="border: none; background: transparent; padding: 0; font: 600 13px/20px Inter, sans-serif; color: #175CD3; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#175CD3" stroke-width="2.5" stroke-linecap="round"></path></svg>Add reference</button></div>
+                      <sc-if value="{{noRefs}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #667085;">No references added</p></sc-if>
+                      <sc-for list="{{refRows}}" as="r" hint-placeholder-count="1">
+                        <div style="border: 1px solid #EAECF0; border-radius: 10px; background: #F9FAFB; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+                          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                            <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px;"><label for="{{r.idName}}" style="font-size: 12px; font-weight: 500; color: #344054;">Full name</label><input id="{{r.idName}}" type="text" value="{{r.name}}" onInput="{{r.onName}}" placeholder="Full name" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; font: 400 13px/20px Inter, sans-serif;"></div>
+                            <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px;"><label for="{{r.idCompany}}" style="font-size: 12px; font-weight: 500; color: #344054;">Company name</label><input id="{{r.idCompany}}" type="text" value="{{r.company}}" onInput="{{r.onCompany}}" placeholder="Company name" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; font: 400 13px/20px Inter, sans-serif;"></div>
+                            <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px;"><label for="{{r.idPhone}}" style="font-size: 12px; font-weight: 500; color: #344054;">Contact person</label><div style="height: 40px; box-sizing: border-box; display: flex; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; overflow: hidden;"><span style="padding: 0 10px; display: flex; align-items: center; border-right: 1px solid #EAECF0; font-size: 13px; color: #475467; background: #F9FAFB;">DK +45</span><input id="{{r.idPhone}}" type="text" value="{{r.phone}}" onInput="{{r.onPhone}}" placeholder="Contact person" style="flex: 1 1 auto; min-width: 0; padding: 0 12px; border: none; font: 400 13px/20px Inter, sans-serif;"></div></div>
+                            <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px;"><label for="{{r.idEmail}}" style="font-size: 12px; font-weight: 500; color: #344054;">Email</label><input id="{{r.idEmail}}" type="text" value="{{r.email}}" onInput="{{r.onEmail}}" placeholder="Email address" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; font: 400 13px/20px Inter, sans-serif;"></div>
+                          </div>
+                          <div style="display: flex; flex-direction: column; gap: 6px;"><label for="{{r.idNotes}}" style="font-size: 12px; font-weight: 500; color: #344054;">Internal notes</label><textarea id="{{r.idNotes}}" rows="2" value="{{r.notes}}" onInput="{{r.onNotes}}" placeholder="Enter notes" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #D0D5DD; border-radius: 8px; resize: vertical; font: 400 13px/20px Inter, sans-serif;"></textarea></div>
+                          <div style="display: flex; justify-content: flex-end;"><button type="button" class="pm-ghost" onClick="{{r.remove}}" style="height: 30px; padding: 0 8px; border: none; border-radius: 6px; background: transparent; font: 600 13px/20px Inter, sans-serif; color: #B42318; cursor: pointer;">Remove</button></div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{sec.isCv}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;">
+                      <label style="flex: 1 1 220px; max-width: 280px; border: 1px dashed #D0D5DD; border-radius: 10px; padding: 18px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; cursor: pointer;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        <span style="font-size: 13px; color: #475467;"><span style="color: #175CD3; font-weight: 600;">Click to upload</span> or drag and drop</span>
+                        <span style="font-size: 11px; color: #667085;">PDF, JPG, JPEG, Doc and Docx files only (max 10 MB)</span>
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" onChange="{{uploadCv}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">
+                      </label>
+                      <sc-for list="{{cvRows}}" as="cv" hint-placeholder-count="1">
+                        <div style="flex: 0 1 260px; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #EAECF0; border-radius: 10px;">
+                          <span style="width: 28px; height: 28px; border-radius: 6px; background: #FEF0C7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6" stroke="#B54708" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                          <span style="flex: 1 1 auto; min-width: 0; font-size: 13px; color: #101828; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{cv.name}}</span>
+                          <button type="button" class="pm-ghost" aria-label="{{cv.aria}}" onClick="{{cv.remove}}" style="width: 30px; height: 30px; border: none; border-radius: 6px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </sc-if>
+              </div>
+              <button type="button" class="pm-btn-white" aria-label="{{sec.toggleLabel}}" aria-expanded="{{sec.openStr}}" onClick="{{sec.toggle}}" style="margin-left: auto; width: 30px; height: 30px; border-radius: 9999px; border: 1px solid #EAECF0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="transform: rotate({{sec.chevron}}); transition: transform 200ms;"><path d="M18 15l-6-6-6 6" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </section>
+          </sc-for>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0 24px;">
+            <button type="button" class="pm-ghost" onClick="{{rejectCandidate}}" disabled="{{rejected}}" style="height: 38px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; font: 600 13px/20px Inter, sans-serif; color: #B42318; cursor: pointer;">{{rejectLabel}}</button>
+            <button type="button" class="pm-btn-white" onClick="{{approveCv}}" disabled="{{cvApproved}}" style="height: 38px; padding: 0 16px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 600 13px/20px Inter, sans-serif; color: #344054; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">{{approveLabel}}</button>
+          </div>
+
+          <sc-if value="{{profileDirty}}" hint-placeholder-val="{{ false }}">
+            <div role="region" aria-label="Unsaved changes" style="position: sticky; bottom: 16px; z-index: 15; align-self: center; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px 10px 16px; background: #101828; color: #FFFFFF; border-radius: 12px; box-shadow: 0 20px 24px -4px rgba(16,24,40,0.18);">
+              <span style="font-size: 13px; font-weight: 500;">{{dirtyLabel}}</span>
+              <button type="button" onClick="{{discardProfile}}" style="height: 34px; padding: 0 12px; border: 1px solid #475467; border-radius: 8px; background: transparent; font: 600 13px/20px Inter, sans-serif; color: #FFFFFF; cursor: pointer;">Discard</button>
+              <button type="button" class="pm-btn-yellow" onClick="{{saveProfile}}" style="height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: #F8E965; font: 600 13px/20px Inter, sans-serif; color: #101828; cursor: pointer;">Save changes</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isTasks}}" hint-placeholder-val="{{ false }}">
+        <div style="width: 100%; max-width: 920px; display: flex; flex-direction: column;">
+          <section style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 8px 0 24px; border-bottom: 1px solid #EAECF0;">
+            <div style="flex: 0 0 220px;">
+              <h2 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600;">To-do list</h2>
+              <p style="margin: 4px 0 0; font-size: 13px; line-height: 20px; color: #475467;">Here you can see all outstanding tasks for this candidate.</p>
+            </div>
+            <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column;">
+              <label style="align-self: flex-end; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #344054; cursor: pointer; margin-bottom: 8px;">
+                Show completed
+                <input type="checkbox" checked="{{showCompleted}}" onChange="{{onShowCompleted}}" style="width: 16px; height: 16px; margin: 0; accent-color: #101828;">
+              </label>
+              <sc-if value="{{noTasks}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 12px 0; font-size: 13px; color: #667085;">No open tasks</p>
+              </sc-if>
+              <sc-for list="{{taskRows}}" as="t" hint-placeholder-count="1">
+                <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F2F4F7;">
+                  <input type="checkbox" aria-label="{{t.aria}}" checked="{{t.done}}" onChange="{{t.toggle}}" style="width: 16px; height: 16px; margin: 2px 0 0; accent-color: #101828; flex-shrink: 0;">
+                  <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+                    <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: {{t.titleColor}}; text-decoration: {{t.strike}};">{{t.title}}</span>
+                    <sc-if value="{{t.desc}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 20px; color: #475467;">{{t.desc}}</span></sc-if>
+                    <sc-if value="{{t.company}}" hint-placeholder-val="{{ false }}">
+                      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #475467;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 13h.01M9 17h.01" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.company}}</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+          <section style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 24px 0;">
+            <div style="flex: 0 0 220px;">
+              <h2 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600;">Add new task</h2>
+              <p style="margin: 4px 0 0; font-size: 13px; line-height: 20px; color: #475467;">Create a new task and assign it to a colleague.</p>
+            </div>
+            <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+              <div style="border: 1px solid #D0D5DD; border-radius: 10px; overflow: hidden;">
+                <label for="task-title" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Task title</label>
+                <input id="task-title" type="text" value="{{taskTitle}}" onInput="{{onTaskTitle}}" placeholder="Title of the assignment" style="width: 100%; box-sizing: border-box; height: 44px; padding: 0 14px; border: none; border-bottom: 1px solid #EAECF0; font: 500 14px/20px Inter, sans-serif; color: #101828;">
+                <label for="task-desc" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Task description</label>
+                <textarea id="task-desc" rows="3" value="{{taskDesc}}" onInput="{{onTaskDesc}}" placeholder="Describe the task here" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: none; resize: vertical; font: 400 14px/22px Inter, sans-serif; color: #101828;"></textarea>
+              </div>
+              <div style="display: flex; justify-content: flex-end;">
+                <button type="button" disabled="{{taskDisabled}}" onClick="{{saveTask}}" style="height: 36px; padding: 0 16px; border: none; border-radius: 8px; font: 600 13px/20px Inter, sans-serif; cursor: pointer; {{taskBtnStyle}}">Save task</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isNotes}}" hint-placeholder-val="{{ false }}">
+        <div style="width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 12px;">
+          <h2 style="margin: 8px 0 4px; font-size: 16px; line-height: 24px; font-weight: 600;">Notes</h2>
+          <sc-if value="{{noNotes}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font-size: 13px; color: #667085;">No notes yet</p>
+          </sc-if>
+          <sc-for list="{{noteRows}}" as="n" hint-placeholder-count="1">
+            <article style="border: 1px solid #EAECF0; border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
+              <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9999px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; {{n.avatarStyle}}">{{n.initials}}</span>
+              <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+                <div style="display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap;">
+                  <span style="font-size: 13px; line-height: 20px; font-weight: 600; color: #101828;">{{n.author}}</span>
+                  <span style="font-size: 12px; line-height: 20px; color: #667085;">{{n.when}}</span>
+                </div>
+                <p style="margin: 0; font-size: 14px; line-height: 22px; color: #344054; white-space: pre-line;">{{n.text}}</p>
+              </div>
+            </article>
+          </sc-for>
+          <h2 style="margin: 16px 0 4px; font-size: 16px; line-height: 24px; font-weight: 600;">Add a note</h2>
+          <div style="border: 1px solid #D0D5DD; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;">
+            <label for="note-text" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Note</label>
+            <textarea id="note-text" rows="3" value="{{noteText}}" onInput="{{onNoteText}}" placeholder="Brug @ for at nævne dine kolleger" style="width: 100%; box-sizing: border-box; border: none; resize: vertical; font: 400 14px/22px Inter, sans-serif; color: #101828; padding: 0;"></textarea>
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="button" disabled="{{noteDisabled}}" onClick="{{saveNote}}" style="height: 34px; padding: 0 14px; border: none; border-radius: 8px; font: 600 13px/20px Inter, sans-serif; cursor: pointer; {{noteBtnStyle}}">Send</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isActivity}}" hint-placeholder-val="{{ true }}">
+      <div style="width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 16px;">
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <div style="position: relative;">
+            <button type="button" class="pm-btn-white" aria-expanded="{{typeOpenStr}}" aria-haspopup="true" onClick="{{toggleTypeMenu}}" style="box-shadow: {{typeRing}}; transition: box-shadow 150ms ease; height: 38px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="#475467" stroke-width="2" stroke-linecap="round"></path></svg>
+              Type
+              <span style="color: #667085; font-weight: 500;">{{typeBadge}}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="transform: rotate({{typeChevron}}); transition: transform 200ms;"><path d="M6 9l6 6 6-6" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+            <sc-if value="{{typeOpen}}" hint-placeholder-val="{{ false }}">
+              <div role="group" aria-label="Activity types" style="position: absolute; z-index: 10; top: 44px; left: 0; width: 260px; background: #FFFFFF; border: 1px solid #EAECF0; border-radius: 10px; box-shadow: 0 12px 16px -4px rgba(16,24,40,0.08), 0 4px 6px -2px rgba(16,24,40,0.03); padding: 6px;">
+                <sc-for list="{{typeGroups}}" as="g" hint-placeholder-count="2">
+                  <div role="group" aria-label="{{g.label}}" style="padding-top: 6px; border-top: {{g.border}}; margin-top: {{g.gap}};">
+                    <div style="padding: 4px 8px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #667085;">{{g.label}}</div>
+                    <sc-for list="{{g.items}}" as="o" hint-placeholder-count="3">
+                      <label class="pm-opt" style="display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; font-size: 13px; color: #344054; cursor: pointer;">
+                        <input type="checkbox" checked="{{o.selected}}" onChange="{{o.pick}}" style="width: 16px; height: 16px; margin: 0; accent-color: #101828;">
+                        <span style="flex: 1 1 auto;">{{o.label}}</span>
+                        <span style="font-size: 12px; color: #667085;">{{o.count}}</span>
+                      </label>
+                    </sc-for>
+                  </div>
+                </sc-for>
+                <div style="display: flex; justify-content: space-between; border-top: 1px solid #EAECF0; margin-top: 6px; padding: 8px 2px 2px;">
+                  <button type="button" class="pm-ghost" onClick="{{clearTypes}}" style="border: none; background: transparent; padding: 6px 8px; border-radius: 6px; font: 500 13px/18px Inter, sans-serif; color: #475467; cursor: pointer;">Reset</button>
+                  <button type="button" class="pm-btn-yellow" onClick="{{toggleTypeMenu}}" style="border: none; background: #F8E965; padding: 6px 12px; border-radius: 6px; font: 600 13px/18px Inter, sans-serif; color: #101828; cursor: pointer;">Done</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="position: relative;">
+            <button type="button" class="pm-btn-white" aria-expanded="{{dateOpenStr}}" aria-haspopup="dialog" onClick="{{openDate}}" style="box-shadow: {{dateRing}}; transition: box-shadow 150ms ease; height: 38px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke="#475467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="color: {{dateLabelColor}};">{{dateLabel}}</span>
+            </button>
+            <sc-if value="{{dateOpen}}" hint-placeholder-val="{{ false }}">
+              <div role="dialog" aria-label="Choose date range" style="position: absolute; z-index: 10; top: 44px; left: 0; width: 600px; max-width: calc(100vw - 120px); box-sizing: border-box; background: #FFFFFF; border: 1px solid #D0D5DD; border-radius: 12px; box-shadow: 0 12px 16px -4px rgba(16,24,40,0.08), 0 4px 6px -2px rgba(16,24,40,0.03);">
+                <div style="display: flex; flex-wrap: wrap; gap: 16px 28px; padding: 16px 20px 12px;">
+                  <sc-for list="{{months}}" as="m" hint-placeholder-count="2">
+                    <div style="flex: 1 1 250px; display: flex; flex-direction: column; gap: 8px;">
+                      <div style="display: flex; align-items: center; justify-content: space-between; height: 32px;">
+                        <sc-if value="{{m.showPrev}}" hint-placeholder-val="{{ true }}">
+                          <button type="button" class="pm-ghost" aria-label="Previous month" onClick="{{prevMonth}}" style="width: 32px; height: 32px; border: none; background: transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="#101828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                        </sc-if>
+                        <sc-if value="{{m.padPrev}}" hint-placeholder-val="{{ false }}"><span style="width: 32px;"></span></sc-if>
+                        <span style="font-size: 15px; font-weight: 600; color: #101828;">{{m.title}}</span>
+                        <sc-if value="{{m.showNext}}" hint-placeholder-val="{{ false }}">
+                          <button type="button" class="pm-ghost" aria-label="Next month" disabled="{{nextDisabled}}" onClick="{{nextMonth}}" style="width: 32px; height: 32px; border: none; background: transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{nextOpacity}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="#101828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                        </sc-if>
+                        <sc-if value="{{m.padNext}}" hint-placeholder-val="{{ true }}"><span style="width: 32px;"></span></sc-if>
+                      </div>
+                      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px;">
+                        <sc-for list="{{weekdays}}" as="wd" hint-placeholder-count="7">
+                          <span style="height: 32px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #475467;">{{wd}}</span>
+                        </sc-for>
+                        <sc-for list="{{m.cells}}" as="c" hint-placeholder-count="35">
+                          <span style="display: flex; justify-content: center; {{c.band}}">
+                            <button type="button" class="pm-day" aria-label="{{c.aria}}" aria-pressed="{{c.pressed}}" disabled="{{c.disabled}}" onClick="{{c.pick}}" style="width: 36px; height: 36px; border: none; border-radius: 8px; font: 400 13px/18px Inter, sans-serif; cursor: pointer; padding: 0; {{c.style}}">{{c.label}}</button>
+                          </span>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #EAECF0; padding: 12px 20px; flex-wrap: wrap;">
+                  <span style="font-size: 13px; color: #475467;">{{draftLabel}}</span>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" class="pm-ghost" onClick="{{cancelDate}}" style="height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: transparent; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer;">Cancel</button>
+                    <button type="button" disabled="{{applyDisabled}}" onClick="{{applyDate}}" style="height: 36px; padding: 0 16px; border: none; border-radius: 8px; font: 600 13px/20px Inter, sans-serif; cursor: pointer; {{applyStyle}}">Apply</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+
+        <sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center;">
+            <button type="button" class="pm-ghost" onClick="{{clearAll}}" style="height: 38px; padding: 0 10px; border: none; border-radius: 6px; background: transparent; font: 500 13px/20px Inter, sans-serif; color: #344054; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="#344054" stroke-width="2.5" stroke-linecap="round"></path></svg>
+              Clear filters
+            </button>
+          </div>
+        </sc-if>
+        </div>
+
+        <sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}">
+          <p role="status" style="margin: -4px 0 0; font-size: 13px; line-height: 20px; color: #475467;">{{summary}}</p>
+        </sc-if>
+
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px dashed #D0D5DD; border-radius: 12px; padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+            <div style="font-weight: 600; font-size: 15px;">No activity found</div>
+            <div style="font-size: 13px; color: #475467;">No activity matches these filters</div>
+            <button type="button" class="pm-btn-white" onClick="{{clearAll}}" style="margin-top: 6px; height: 36px; padding: 0 14px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font: 600 13px/20px Inter, sans-serif; color: #344054; cursor: pointer;">Clear filters</button>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; flex-direction: column; margin-top: 4px; border-bottom: 1px solid #EAECF0;">
+          <sc-for list="{{days}}" as="day" hint-placeholder-count="3">
+            <section style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid #EAECF0; padding: 20px 0 28px;">
+              <h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 500; color: #667085;">{{day.label}}</h2>
+              <sc-for list="{{day.entries}}" as="e" hint-placeholder-count="4">
+                <article style="display: flex; flex-direction: column; gap: 8px;">
+                  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <span style="width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; {{e.tileStyle}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="{{e.icon}}" stroke="{{e.fg}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                    <h3 style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: #101828;">{{e.title}}</h3>
+                    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #475467;">
+                      <span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 600; {{e.avatarStyle}}"><sc-if value="{{e.isSystem}}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" viewBox="0 0 32 32" aria-hidden="true"><path d="M32 19.6928C32 26.4903 26.4886 32 19.6912 32C12.8953 32 7.38398 26.4886 7.38398 19.6928H7.38562C7.38399 15.6134 4.07782 7.44788 0 7.44788V7.3889C6.79746 7.3889 12.3088 12.897 12.3088 19.6945H12.3072C12.3088 23.7723 15.6134 27.0768 19.6912 27.0768C23.7706 27.0768 27.0768 23.7706 27.0768 19.6928C27.0768 15.615 23.7706 12.3088 19.6928 12.3088V12.3072C12.8954 12.3072 7.38562 6.79746 7.38562 0H7.4446C7.4446 4.07946 15.6133 7.38399 19.6928 7.38399V7.38562C26.4903 7.38562 32 12.8954 32 19.6928Z" fill="#101828"></path></svg></sc-if><sc-if value="{{e.notSystem}}" hint-placeholder-val="{{ true }}"><span>{{e.initials}}</span></sc-if></span>
+                      {{e.actor}}
+                    </span>
+                    <time style="font-size: 13px; color: #667085;">{{e.time}}</time>
+                  </div>
+                  <div style="margin-left: 40px; display: flex; flex-direction: column; gap: 8px;">
+                    <sc-if value="{{e.quote}}" hint-placeholder-val="{{ false }}">
+                      <p style="margin: 0; padding-left: 12px; border-left: 2px solid #EAECF0; font-size: 14px; line-height: 22px; color: #344054;">{{e.quote}}</p>
+                    </sc-if>
+                    <sc-if value="{{e.hasChips}}" hint-placeholder-val="{{ true }}">
+                      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px;">
+                        <sc-for list="{{e.chips}}" as="c" hint-placeholder-count="2">
+                          <li style="display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; line-height: 20px; color: #475467;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="{{c.icon}}" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            <sc-if value="{{c.from}}" hint-placeholder-val="{{ false }}">
+                              <span style="color: #667085; text-decoration: line-through;">{{c.from}}</span>
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" role="img" aria-label="changed to"><path d="M5 12h14M13 6l6 6-6 6" stroke="#667085" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                              <span style="color: #101828; font-weight: 600;">{{c.label}}</span>
+                            </sc-if>
+                            <sc-if value="{{c.plain}}" hint-placeholder-val="{{ true }}">
+                              <span>{{c.label}}</span>
+                            </sc-if>
+                          </li>
+                        </sc-for>
+                      </ul>
+                    </sc-if>
+                    <sc-if value="{{e.isGroup}}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <button type="button" class="pm-link" aria-expanded="{{e.openStr}}" onClick="{{e.toggle}}" style="min-height: 28px; padding: 0; border: none; background: transparent; font: 600 13px/20px Inter, sans-serif; color: #175CD3; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                          {{e.toggleLabel}}
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="transform: rotate({{e.chevron}}); transition: transform 200ms;"><path d="M6 9l6 6 6-6" stroke="#175CD3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        </button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{e.showChildren}}" hint-placeholder-val="{{ false }}">
+                      <ul style="list-style: none; margin: 0; padding: 0; border: 1px solid #EAECF0; border-radius: 10px; overflow: hidden;">
+                        <sc-for list="{{e.children}}" as="k" hint-placeholder-count="4">
+                          <li style="display: flex; align-items: center; gap: 6px 16px; padding: 10px 14px; border-top: {{k.border}}; flex-wrap: wrap; font-size: 13px; line-height: 20px;">
+                            <span style="flex: 0 0 180px; color: #475467;">{{k.a}}</span>
+                            <span style="flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                              <sc-if value="{{k.added}}" hint-placeholder-val="{{ false }}">
+                                <span style="font-size: 12px; color: #667085;">Added</span>
+                              </sc-if>
+                              <sc-if value="{{k.from}}" hint-placeholder-val="{{ true }}">
+                                <span style="color: #667085; text-decoration: line-through;">{{k.from}}</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" role="img" aria-label="changed to"><path d="M5 12h14M13 6l6 6-6 6" stroke="#667085" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                              </sc-if>
+                              <span style="color: #101828; font-weight: 500;">{{k.to}}</span>
+                            </span>
+                            <sc-if value="{{k.score}}" hint-placeholder-val="{{ false }}">
+                              <span style="color: {{k.scoreFg}}; font-size: 13px; font-weight: 600; white-space: nowrap;">{{k.score}}</span>
+                            </sc-if>
+                          </li>
+                        </sc-for>
+                      </ul>
+                    </sc-if>
+                  </div>
+                </article>
+              </sc-for>
+            </section>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+var TODAY = '2026-11-30';
+var I = {
+  hired: 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3',
+  calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  contract: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h6',
+  contractX: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M10 12l4 4M14 12l-4 4',
+  status: 'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',
+  profile: 'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z',
+  match: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  other: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01',
+  job: 'M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16',
+  company: 'M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 13h.01M9 17h.01',
+  pin: 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+  stage: 'M3 12h4l3-9 4 18 3-9h4',
+  sms: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  user: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6',
+  task: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
+  note: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 8h8M8 12h5',
+  clip: 'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'
+};
+var PI = {
+  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  book: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
+  job: 'M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16',
+  exp: 'M3 3v18h18M7 15h4M7 11h8M7 7h12',
+  license: 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 16c.5-1.5 1.7-2.5 3-2.5s2.5 1 3 2.5M14 9h5M14 13h5',
+  req: 'M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1zM8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M9 12h6M9 16h4',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+  leisure: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+  refs: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  clip: 'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'
+};
+var PROFILE_SECTIONS = [
+  { key: 'info', title: 'Candidate information', desc: 'Fill in the candidate’s personal information here', icon: PI.user, fields: [
+    { k: 'name', label: 'Candidate’s name', req: 1, kind: 'text', ph: 'Full name' },
+    { k: 'email', label: 'Email', req: 1, kind: 'text', ph: 'Email' },
+    { k: 'phone', label: 'Telephone number for the candidate', req: 1, kind: 'affix', prefix: 'DK +45', ph: 'Phone number' },
+    { k: 'age', label: 'Age', req: 1, kind: 'affix', suffix: 'year', ph: 'Age' },
+    { k: 'address', label: 'Address (street, house number, zip code and city)', req: 1, kind: 'text', ph: 'Enter address', span: 2 }
+  ] },
+  { key: 'training', title: 'Training', desc: 'The candidate’s education.', icon: PI.book, fields: [
+    { k: 'training', label: 'Training', kind: 'select', ph: 'Add education', span: 2, opts: ['Electrician (EUD)', 'Carpenter (Tømrersvend)', 'Carpentry Apprentice', 'Upper secondary school'] }
+  ] },
+  { key: 'pro', title: 'Professional Information', desc: 'The candidate’s professional background', icon: PI.job, fields: [
+    { k: 'jobTitle', label: 'Job title', req: 1, kind: 'select', ph: 'Choose job title', opts: ['Electrician', 'Carpenter', 'Mason', 'Plumber', 'Painter'] },
+    { k: 'years', label: 'Years of experience in the profession', kind: 'text', ph: 'Years of experience in the profession' },
+    { k: 'description', label: 'Profile description', req: 1, kind: 'textarea', ph: 'Describe the candidate', span: 2 }
+  ] },
+  { key: 'exp', title: 'Professional experience', desc: 'Everything about the candidate’s work experience', icon: PI.exp, banner: 'Make sure the candidate’s work experience matches years of experience.', fields: [
+    { k: 'position', label: 'Position', req: 1, kind: 'select', ph: 'Choose position', span: 2, opts: ['Electrician – Renow Power ApS', 'Carpenter – Superbase ApS', 'Service Technician – Nordvolt A/S'] }
+  ] },
+  { key: 'courses', title: 'The candidate’s courses, certificates and driving license', desc: 'Driving licenses, certificates and courses can be updated here', icon: PI.license, fields: [
+    { k: 'license', label: 'Candidate’s driver’s license', req: 1, kind: 'select', ph: 'Select driving license', opts: ['B – Car', 'BE – Car with trailer', 'C – Truck', 'Large Moped AM', 'Passenger and van'] },
+    { k: 'ownCar', label: 'Have own car', kind: 'toggle' },
+    { k: 'transport', label: 'Transportation options', req: 1, kind: 'select', ph: 'Transportation options', span: 2, opts: ['Own car', 'Public transport', 'Carpooling', 'Company car is not a priority'] },
+    { k: 'courses', label: 'Candidate’s courses and certificates (Optional)', kind: 'select', ph: 'Choose courses', span: 2, opts: ['First aid', 'Working at heights', 'Forklift certificate', 'Electrical safety (L-AUS)'] }
+  ] },
+  { key: 'req', title: 'Candidate requirements', desc: 'Candidate requirements', icon: PI.req, fields: [
+    { k: 'wage', label: 'Hourly wage', req: 1, kind: 'select', ph: 'Select range', opts: ['110–120 DKK', '120–130 DKK', '130–140 DKK', '140–160 DKK'] },
+    { k: 'distance', label: 'Distance', req: 1, kind: 'select', ph: 'Distance', opts: ['10 km', '25 km', '40 km', '60 km'] },
+    { k: 'startDate', label: 'Start date', req: 1, kind: 'select', ph: 'Select availability', opts: ['Immediately', '1 Week', '2 Weeks', '1 Month'] },
+    { k: 'companySize', label: 'Excluded company size', kind: 'select', ph: 'Company size the candidate will not work for', opts: ['1–10 employees', '10–50 employees', '50+ employees'] },
+    { k: 'competency', label: 'Candidate’s strongest competency', req: 1, kind: 'select', ph: 'Add task', span: 2, opts: ['Installations', 'Renovation', 'New build', 'Service and repair'] },
+    { k: 'notPerform', label: 'Tasks the candidate does not perform', kind: 'select', ph: 'Tasks the candidate does not perform', span: 2, opts: ['Roof work', 'Night shifts', 'Heavy lifting'] }
+  ] },
+  { key: 'unemp', title: 'Time without employment', desc: 'Relevant information about the period of unemployment', icon: PI.clock, fields: [
+    { k: 'reason', label: 'Reason for job search', kind: 'select', ph: 'Add reason', span: 2, opts: ['Poor conditions', 'Moved', 'Contract ended', 'Wants new challenges'] },
+    { k: 'vacancy', label: 'Vacancy period', kind: 'select', ph: 'Choose duration', span: 2, opts: ['Less than 1 month', '1–3 months', '3–6 months', 'More than 6 months'] }
+  ] },
+  { key: 'leisure', title: 'Leisure', desc: 'What does the candidate do in his or her free time?', icon: PI.leisure, fields: [
+    { k: 'leisure', label: 'Leisure activities', kind: 'select', ph: 'Leisure activities', span: 2, opts: ['Surfing', 'Driving', 'Oil Painting', 'Football'] }
+  ] },
+  { key: 'refs', title: 'References', desc: 'Candidate’s references', icon: PI.refs, special: 'refs' },
+  { key: 'cv', title: 'CV', desc: 'CV and application can be added here', icon: PI.clip, special: 'cv' }
+];
+var SEED_PROFILE = { name: 'Jonas', email: 'jonas@powermatch.dk', phone: '11111111', age: '23', address: '', training: '', jobTitle: 'Electrician', years: '3', description: 'Committed and quality-conscious employee with a professional approach to work tasks. The candidate takes responsibility, has good collaboration skills and contributes positively to a good working environment.', position: '', license: '', ownCar: false, transport: '', courses: '', wage: '120–130 DKK', distance: '', startDate: '2 Weeks', companySize: '', competency: '', notPerform: '', reason: '', vacancy: '', leisure: '' };
+function fieldValue(f, v) {
+  if (f.kind === 'toggle') return v ? 'Yes' : 'No';
+  if (!v) return '';
+  if (f.k === 'phone') return '+45 ' + v;
+  if (f.k === 'age') return v + ' years';
+  return v.length > 60 ? v.slice(0, 60) + '…' : v;
+}
+function logLabel(f) { return f.label.replace(/\s*\(Optional\)/, '').replace(/\s*\(street.*\)/, ''); }
+var SEED_TASKS = [{ id: 't1', title: 'test', desc: 'need any', company: '25 May Company', done: false }];
+var SEED_NOTES = [{ id: 'n1', author: 'Las Sabir', text: 'adding a note for next hire time', date: '2026-11-30', time: '07:33' }];
+function excerpt(text) { var t = text.replace(/\s+/g, ' ').trim(); return t.length > 90 ? t.slice(0, 90) + '…' : t; }
+function nowTime() { var d = new Date(); return (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes(); }
+function logActivity(entry) {
+  var t = Date.now();
+  DATA.push(Object.assign({ id: 'x' + t + Math.random(), seq: -t, date: TODAY, time: nowTime(), actor: 'Las Sabir' }, entry));
+}
+var TYPES = [
+  { key: 'hired', label: 'Hired', icon: I.hired, tile: '#D1FADF', fg: '#067647' },
+  { key: 'interview', label: 'Interviews', icon: I.calendar, tile: '#D1E9FF', fg: '#175CD3' },
+  { key: 'contract', label: 'Contracts', icon: I.contract, tile: '#FBF2A1', fg: '#7A6B0C' },
+  { key: 'status', label: 'Status and stage', icon: I.status, tile: '#FEF0C7', fg: '#B54708' },
+  { key: 'match', label: 'Matches', icon: I.match, tile: '#F2F4F7', fg: '#344054' },
+  { key: 'profile', label: 'Profile changes', icon: I.profile, tile: '#F2F4F7', fg: '#344054' },
+  { key: 'other', label: 'Other', icon: I.other, tile: '#F2F4F7', fg: '#344054' }
+];
+var TONES = {
+  success: { tile: '#D1FADF', fg: '#067647' },
+  info: { tile: '#D1E9FF', fg: '#175CD3' },
+  brand: { tile: '#FBF2A1', fg: '#7A6B0C' },
+  warning: { tile: '#FEF0C7', fg: '#B54708' },
+  error: { tile: '#FEE4E2', fg: '#B42318' }
+};
+var STATUSES = ['Job interview', 'Busy', 'Vacant', 'Screening', 'Employee'];
+var USERS = ['Las Sabir', 'Patrick Andre', 'PowerMatch QA', 'Jonas (Candidate)', 'System'];
+function chip(icon, label, from) { return { icon: I[icon], label: label, from: from || '', plain: !from }; }
+function job(t, c, p, s) { return { a: t, to: c + ' · ' + p, from: '', isJob: true, score: s + '% match', hi: s >= 80 }; }
+var DATA = [
+  { date: '2026-11-27', time: '10:12', type: 'hired', tone: 'success', icon: 'hired', title: 'Hired', actor: 'Las Sabir', chips: [chip('job', 'Carpenter'), chip('company', 'Renow Power ApS'), chip('calendar', 'Starts 08.12.2026')] },
+  { date: '2026-11-27', time: '09:30', type: 'contract', tone: 'brand', icon: 'contract', title: 'Contract sent', actor: 'Las Sabir', chips: [chip('job', 'Carpenter'), chip('company', 'Renow Power ApS'), chip('clock', 'Awaiting signature')] },
+  { date: '2026-11-26', time: '15:40', type: 'interview', icon: 'calendar', title: 'Interview completed', actor: 'Las Sabir', chips: [chip('company', 'Renow Power ApS'), chip('status', 'Completed', 'Booked')] },
+  { date: '2026-11-26', time: '11:00', type: 'interview', tone: 'info', icon: 'calendar', title: 'Interview booked', actor: 'Las Sabir', chips: [chip('company', 'Renow Power ApS'), chip('clock', '26.11.2026, 15:00–15:30'), chip('pin', 'Vesterbrogade 45, København')] },
+  { date: '2026-11-26', time: '07:00', type: 'match', icon: 'match', title: 'Matched with 12 jobs', actor: 'System', unit: 'matches', children: [
+    job('Carpenter', 'Renow Power ApS', 'København V', 92), job('Carpenter', 'Superbase ApS', 'Herlev', 88),
+    job('Electrician', 'Digital Wave ApS', 'Valby', 84), job('Tømrer', 'Træ og Tag ApS', 'Ballerup', 81),
+    job('Service Technician', 'Nordvolt A/S', 'Glostrup', 78), job('Montør', 'Lysbyg ApS', 'Brøndby', 74),
+    job('Carpenter', 'Byens Byg ApS', 'Frederiksberg', 72), job('Facility Technician', 'Hovedstadens Forsyning', 'Rødovre', 69),
+    job('Carpenter', 'Køge Byg', 'Køge', 66), job('Installer', 'Solcelle Partner ApS', 'Taastrup', 63),
+    job('Driver and Fitter', 'Nordisk Kabel A/S', 'Hvidovre', 58), job('Warehouse Worker', 'Byggegrossisten A/S', 'Ishøj', 52)
+  ] },
+  { date: '2026-11-25', time: '14:45', type: 'status', tone: 'warning', icon: 'status', title: 'Status changed', actor: 'PowerMatch QA', chips: [chip('status', 'Employed', 'CV_Ready')] },
+  { date: '2026-11-25', time: '14:45', type: 'status', icon: 'stage', title: 'Moved to Presentation stage', actor: 'PowerMatch QA', chips: [chip('job', 'Carpenter'), chip('stage', 'Presentation')] },
+  { date: '2026-11-25', time: '14:45', type: 'status', tone: 'warning', icon: 'status', title: 'Status changed', actor: 'PowerMatch QA', chips: [chip('status', 'CV_Ready', 'Screening')] },
+  { date: '2026-11-25', time: '14:45', type: 'profile', icon: 'profile', title: 'Profile updated', actor: 'PowerMatch QA', unit: 'changes', open: true, children: [
+    { a: 'Key skills', from: '', to: 'New build' },
+    { a: 'Distance to workplace', from: 'ZERO', to: '60' },
+    { a: 'Hourly wage', from: 'NILL', to: '258' },
+    { a: 'Transportation modes', from: 'NONE', to: 'Company car is not a priority' },
+    { a: 'Own car', from: 'No', to: 'Yes' },
+    { a: 'Driver’s license', from: '', to: 'Passenger and van' }
+  ] },
+  { date: '2026-11-25', time: '11:20', type: 'contract', tone: 'error', icon: 'contractX', title: 'Contract withdrawn', actor: 'Patrick Andre', quote: 'Position filled internally', chips: [chip('job', 'Electrician'), chip('company', 'Digital Wave ApS')] },
+  { date: '2026-11-20', time: '10:31', type: 'match', icon: 'match', title: 'Matched with 5 jobs', actor: 'System', unit: 'matches', children: [
+    job('Carpenter', 'Superbase ApS', 'Herlev', 86), job('Electrician', 'Digital Wave ApS', 'Valby', 83),
+    job('Montør', 'Lysbyg ApS', 'Brøndby', 71), job('Apprentice Carpenter', 'Træ og Tag ApS', 'Ballerup', 64),
+    job('Driver', 'Nordisk Kabel A/S', 'Hvidovre', 55)
+  ] },
+  { date: '2026-11-20', time: '10:30', type: 'profile', icon: 'profile', title: 'Profile updated', actor: 'Jonas (Candidate)', unit: 'changes', children: [
+    { a: 'License', from: 'Large Moped AM', to: 'Large Moped AM, Small Car' },
+    { a: 'Have a car', from: 'No', to: 'Yes' },
+    { a: 'Hobbies', from: 'Surfing', to: 'Surfing, Oil Painting' }
+  ] },
+  { date: '2026-11-20', time: '10:12', type: 'other', icon: 'user', title: 'Profile created', actor: 'Jonas (Candidate)', quote: 'Signed up via the PowerMatch app' },
+  { date: '2026-10-12', time: '13:10', type: 'other', icon: 'sms', title: 'Invitation to apply sent', actor: 'Las Sabir', chips: [chip('sms', 'SMS to +45 •• •• •• 44')] }
+];
+DATA.forEach(function (e, i) { e.id = 'a' + i; e.seq = i; });
+
+var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function utc(iso) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+function shiftDate(iso, days) { var d = utc(iso); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); }
+function monthShift(ym, n) {
+  var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + n;
+  y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+  return y + '-' + pad(m + 1);
+}
+function dmy(iso) { var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+function dayLabel(iso) {
+  var d = utc(iso);
+  var full = WEEKDAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + (iso.slice(0, 4) === TODAY.slice(0, 4) ? '' : ' ' + iso.slice(0, 4));
+  if (iso === TODAY) return 'Today · ' + full;
+  if (iso === shiftDate(TODAY, -1)) return 'Yesterday · ' + full;
+  return full;
+}
+function initialsOf(name) {
+  if (name === 'System') return 'PM';
+  return name.replace(/\(.*\)/, '').trim().split(' ').map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase();
+}
+function avatarStyle(name) {
+  if (name === 'System') return 'background: #F8E965; color: #101828;';
+  if (name.indexOf('Candidate') !== -1) return 'background: #D1E9FF; color: #175CD3;';
+  return 'background: #EAECF0; color: #344054;';
+}
+function buildMonth(ym, draftFrom, draftTo, pick) {
+  var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1;
+  var lead = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+  var dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  var total = Math.ceil((lead + dim) / 7) * 7;
+  var cells = [];
+  var lo = draftFrom, hi = draftTo || draftFrom;
+  for (var i = 0; i < total; i++) {
+    var d = new Date(Date.UTC(y, m, 1 + i - lead));
+    var iso = d.toISOString().slice(0, 10);
+    var inMonth = d.getUTCMonth() === m;
+    var future = iso > TODAY;
+    var isEnd = !!lo && (iso === lo || iso === hi);
+    var inRange = !!lo && iso > lo && iso < hi;
+    var color = future ? '#D0D5DD' : ((inMonth || isEnd) ? '#101828' : '#667085');
+    var bg = isEnd ? '#F8E965' : (iso === TODAY ? '#F2F4F7' : 'transparent');
+    var band = '';
+    if (inRange) band = 'background: #FEFCE9;';
+    else if (isEnd && hi !== lo) band = iso === lo ? 'background: linear-gradient(90deg, transparent 50%, #FEFCE9 50%);' : 'background: linear-gradient(90deg, #FEFCE9 50%, transparent 50%);';
+    cells.push({
+      label: String(d.getUTCDate()),
+      aria: d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(),
+      disabled: future, pressed: String(isEnd), band: band,
+      style: 'background: ' + (inRange ? 'transparent' : bg) + '; color: ' + color + '; font-weight: ' + (isEnd ? '600' : '400') + ';' + (future ? ' cursor: default;' : ''),
+      pick: (function (v) { return function () { pick(v); }; })(iso)
+    });
+  }
+  return { title: MONTHS[m] + ' ' + y, cells: cells };
+}
+function haystack(e) {
+  var parts = [e.title, e.actor, e.quote || ''];
+  (e.chips || []).forEach(function (c) { parts.push(c.label, c.from); });
+  (e.children || []).forEach(function (k) { parts.push(k.a, k.from, k.to); });
+  return parts.join(' ').toLowerCase();
+}
+var DEFAULTS = { types: [], from: '', to: '', user: 'all' };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var open = {};
+    DATA.forEach(function (e) { if (e.open) open[e.id] = true; });
+    this.state = Object.assign({}, DEFAULTS, { profile: Object.assign({}, SEED_PROFILE), savedProfile: Object.assign({}, SEED_PROFILE), secClosed: {}, refs: [{ id: 'r1', name: '', company: '', phone: '', email: '', notes: '' }], cvFiles: [{ id: 'c1', name: '17957737070.png' }], cvApproved: false, rejected: false, tab: 'activity', tasks: SEED_TASKS.slice(), notes: SEED_NOTES.slice(), taskTitle: '', taskDesc: '', noteText: '', showCompleted: false, open: open, typeOpen: false, dateOpen: false, userOpen: false, view: monthShift(TODAY.slice(0, 7), -1), draftFrom: '', draftTo: '' });
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var set = function (patch) { self.setState(patch); };
+
+    var base = DATA.filter(function (e) {
+      return (!s.from || (e.date >= s.from && e.date <= (s.to || s.from))) &&
+        (s.user === 'all' || e.actor === s.user);
+    });
+    var filtered = base.filter(function (e) { return !s.types.length || s.types.indexOf(e.type) !== -1; })
+      .sort(function (a, b) { return (b.date + b.time).localeCompare(a.date + a.time) || a.seq - b.seq; });
+
+    var toggleType = function (key) {
+      var next = s.types.indexOf(key) === -1 ? s.types.concat([key]) : s.types.filter(function (k) { return k !== key; });
+      set({ types: next });
+    };
+    var typeOptions = TYPES.map(function (t) {
+      return { label: t.label, selected: s.types.indexOf(t.key) !== -1, count: base.filter(function (e) { return e.type === t.key; }).length, pick: function () { toggleType(t.key); } };
+    });
+    var KEY_TYPES = ['hired', 'interview', 'contract', 'status'];
+    var GROUPS = [{ label: 'Key activity', keys: KEY_TYPES }, { label: 'Other updates', keys: ['match', 'profile', 'other'] }];
+    var isKeyPreset = s.types.length === KEY_TYPES.length && KEY_TYPES.every(function (k) { return s.types.indexOf(k) !== -1; });
+    var typeGroups = GROUPS.map(function (g, gi) {
+      var allOn = g.keys.every(function (k) { return s.types.indexOf(k) !== -1; });
+      return {
+        label: g.label, border: gi ? '1px solid #EAECF0' : 'none', gap: gi ? '6px' : '0',
+        action: allOn ? 'Clear' : 'Select all', aria: (allOn ? 'Clear ' : 'Select all ') + g.label,
+        toggle: function () {
+          var rest = s.types.filter(function (k) { return g.keys.indexOf(k) === -1; });
+          set({ types: allOn ? rest : rest.concat(g.keys) });
+        },
+        items: g.keys.map(function (key) {
+          var t = TYPES.filter(function (x) { return x.key === key; })[0];
+          var count = base.filter(function (e) { return e.type === key; }).length;
+          return { label: t.label, count: count, color: count ? '#344054' : '#98A2B3', selected: s.types.indexOf(key) !== -1, pick: function () { toggleType(key); } };
+        })
+      };
+    });
+    var onPreset = 'background: #FFFFFF; color: #101828; box-shadow: 0 1px 2px rgba(16,24,40,0.08);';
+    var offPreset = 'background: transparent; color: #475467;';
+    var typePresets = [
+      { label: 'All activity', on: !s.types.length, pick: function () { set({ types: [] }); } },
+      { label: 'Key activity', on: isKeyPreset, pick: function () { set({ types: KEY_TYPES.slice() }); } }
+    ].map(function (p) { return { label: p.label, pressedStr: String(p.on), style: p.on ? onPreset : offPreset, pick: p.pick }; });
+
+    var days = [];
+    filtered.forEach(function (e) {
+      var last = days[days.length - 1];
+      if (!last || last.date !== e.date) { last = { date: e.date, label: dayLabel(e.date), entries: [] }; days.push(last); }
+      var t = e.tone ? TONES[e.tone] : null;
+      var isGroup = !!e.children;
+      var open = !!s.open[e.id];
+      var kids = (e.children || []).map(function (k, i) {
+        return { a: k.a, from: k.from || '', added: !k.from && !k.isJob, to: k.to, score: k.score || '', scoreBg: k.hi ? '#ECFDF3' : '#F2F4F7', scoreFg: k.hi ? '#067647' : '#344054', border: i ? '1px solid #EAECF0' : 'none' };
+      });
+      last.entries.push({
+        title: e.title, actor: e.actor, time: e.time,
+        initials: initialsOf(e.actor), avatarStyle: avatarStyle(e.actor),
+        isSystem: e.actor === 'System', notSystem: e.actor !== 'System',
+        icon: I[e.icon], fg: t ? t.fg : '#475467',
+        tileStyle: t ? 'background: ' + t.tile + ';' : 'background: #FFFFFF; border: 1px solid #EAECF0;',
+        quote: e.quote ? (e.type === 'note' ? excerpt(e.quote) : e.quote) : '',
+        hasLink: !!e.link,
+        linkLabel: e.link === 'notes' ? 'Open in Notes' : 'Open in Tasks',
+        go: function () { set({ tab: e.link }); },
+        chips: e.chips || [], hasChips: !!(e.chips && e.chips.length),
+        isGroup: isGroup, showChildren: isGroup && open, openStr: String(open),
+        chevron: open ? '180deg' : '0deg',
+        toggleLabel: open ? 'Hide ' + (e.unit || '') : 'Show all ' + kids.length + ' ' + (e.unit || ''),
+        toggle: function () { var o = Object.assign({}, s.open); o[e.id] = !o[e.id]; set({ open: o }); },
+        children: kids
+      });
+    });
+
+    var hasFilters = !!(s.types.length || s.from || s.user !== 'all');
+    var uq = (s.userQuery || '').trim().toLowerCase();
+    var userOpts = (uq ? USERS : ['all'].concat(USERS)).filter(function (u) { return !uq || u.toLowerCase().indexOf(uq) !== -1; }).map(function (u) {
+      return { label: u === 'all' ? 'All users' : u, initials: u === 'all' ? '' : initialsOf(u), avatarStyle: u === 'all' ? 'background: transparent;' : avatarStyle(u), selected: s.user === u, selStr: String(s.user === u), isSystem: u === 'System', notSystem: u !== 'System', pick: function () { set({ user: u, userOpen: false, userQuery: '' }); } };
+    });
+    var closeAll = { typeOpen: false, dateOpen: false, userOpen: false, statusOpen: false, tasksOpen: false };
+    var status = s.status || 'Employee';
+
+    var openTasks = s.tasks.filter(function (t) { return !t.done; });
+    var shownTasks = s.showCompleted ? s.tasks : openTasks;
+    var tabDefs = [
+      { key: 'profile', label: 'Profile', count: null },
+      { key: 'tasks', label: 'Tasks', count: openTasks.length },
+      { key: 'notes', label: 'Notes', count: s.notes.length },
+      { key: 'activity', label: 'Activity', count: null }
+    ];
+    var fullDate = function (iso) { var d = utc(iso); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+
+    var toggleTask = function (t) {
+      var next = s.tasks.map(function (x) { return x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x; });
+      set({ tasks: next });
+    };
+    var panelTab = s.panelTab || 'mine';
+
+    var changes = [];
+    PROFILE_SECTIONS.forEach(function (sec) {
+      (sec.fields || []).forEach(function (f) {
+        var a = s.savedProfile[f.k], b = s.profile[f.k];
+        if ((f.kind === 'toggle' ? !!a !== !!b : (a || '') !== (b || ''))) changes.push({ f: f, from: fieldValue(f, a), to: fieldValue(f, b) });
+      });
+    });
+    var changedKeys = changes.map(function (c) { return c.f.k; });
+    var setField = function (k, v) { var p = Object.assign({}, s.profile); p[k] = v; set({ profile: p }); };
+    var setRef = function (id, k, v) { set({ refs: s.refs.map(function (r) { if (r.id !== id) return r; var n = Object.assign({}, r); n[k] = v; return n; }) }); };
+
+    return {
+      candName: s.savedProfile.name || 'Candidate',
+      candEmail: s.savedProfile.email,
+      profileSections: PROFILE_SECTIONS.map(function (sec) {
+        var open = !s.secClosed[sec.key];
+        return {
+          hid: 'sec-' + sec.key, title: sec.title, desc: sec.desc, icon: sec.icon, banner: sec.banner || '',
+          open: open, openStr: String(open), chevron: open ? '0deg' : '180deg',
+          toggleLabel: (open ? 'Collapse ' : 'Expand ') + sec.title,
+          toggle: function () { var c = Object.assign({}, s.secClosed); c[sec.key] = open; set({ secClosed: c }); },
+          isRefs: sec.special === 'refs', isCv: sec.special === 'cv', hasFields: !!sec.fields,
+          fields: (sec.fields || []).map(function (f) {
+            var v = s.profile[f.k];
+            var changed = changedKeys.indexOf(f.k) !== -1;
+            return {
+              id: 'pf-' + f.k, label: f.label, req: !!f.req, ph: f.ph || '',
+              isText: f.kind === 'text', isAffix: f.kind === 'affix', isSelect: f.kind === 'select', isTextarea: f.kind === 'textarea', isToggle: f.kind === 'toggle', hasLabel: f.kind !== 'toggle',
+              prefix: f.prefix || '', suffix: f.suffix || '', opts: f.opts || [],
+              value: f.kind === 'toggle' ? '' : (v || ''),
+              selColor: v ? '#101828' : '#667085',
+              border: changed ? '#DACA60' : '#D0D5DD',
+              basis: f.span === 2 ? '100%' : 'calc(50% - 6px)',
+              checkedStr: String(!!v), trackBg: v ? '#101828' : '#D0D5DD', knobSide: v ? 'flex-end' : 'flex-start',
+              on: f.kind === 'toggle' ? function () { setField(f.k, !s.profile[f.k]); } : function (ev) { setField(f.k, ev.target.value); }
+            };
+          })
+        };
+      }),
+      profileDirty: changes.length > 0,
+      dirtyLabel: changes.length === 1 ? '1 unsaved change' : changes.length + ' unsaved changes',
+      discardProfile: function () { set({ profile: Object.assign({}, s.savedProfile) }); },
+      saveProfile: function () {
+        if (!changes.length) return;
+        if (changes.length === 1) {
+          var c = changes[0];
+          logActivity({ type: 'profile', icon: 'profile', title: logLabel(c.f) + ' updated', chips: [chip('profile', c.to || 'Cleared', c.from)] });
+        } else {
+          logActivity({ type: 'profile', icon: 'profile', title: 'Profile updated', unit: 'changes', children: changes.map(function (c) { return { a: logLabel(c.f), from: c.from, to: c.to || 'Cleared' }; }) });
+        }
+        set({ savedProfile: Object.assign({}, s.profile) });
+      },
+      addRef: function () { set({ refs: s.refs.concat([{ id: 'r' + Date.now(), name: '', company: '', phone: '', email: '', notes: '' }]) }); },
+      noRefs: s.refs.length === 0,
+      refRows: s.refs.map(function (r) {
+        return {
+          idName: r.id + '-name', idCompany: r.id + '-company', idPhone: r.id + '-phone', idEmail: r.id + '-email', idNotes: r.id + '-notes',
+          name: r.name, company: r.company, phone: r.phone, email: r.email, notes: r.notes,
+          onName: function (ev) { setRef(r.id, 'name', ev.target.value); },
+          onCompany: function (ev) { setRef(r.id, 'company', ev.target.value); },
+          onPhone: function (ev) { setRef(r.id, 'phone', ev.target.value); },
+          onEmail: function (ev) { setRef(r.id, 'email', ev.target.value); },
+          onNotes: function (ev) { setRef(r.id, 'notes', ev.target.value); },
+          remove: function () { set({ refs: s.refs.filter(function (x) { return x.id !== r.id; }) }); }
+        };
+      }),
+      cvRows: s.cvFiles.map(function (c) {
+        return { name: c.name, aria: 'Delete ' + c.name, remove: function () {
+          logActivity({ type: 'other', icon: 'clip', title: 'CV removed', chips: [chip('clip', c.name)] });
+          set({ cvFiles: s.cvFiles.filter(function (x) { return x.id !== c.id; }) });
+        } };
+      }),
+      uploadCv: function (ev) {
+        var file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        logActivity({ type: 'other', icon: 'clip', title: 'CV uploaded', chips: [chip('clip', file.name)] });
+        set({ cvFiles: s.cvFiles.concat([{ id: 'c' + Date.now(), name: file.name }]) });
+        ev.target.value = '';
+      },
+      cvApproved: s.cvApproved,
+      approveLabel: s.cvApproved ? 'CV approved' : 'Approve CV',
+      approveCv: function () { if (s.cvApproved) return; logActivity({ type: 'status', tone: 'success', icon: 'hired', title: 'CV approved' }); set({ cvApproved: true }); },
+      rejected: s.rejected,
+      rejectLabel: s.rejected ? 'Candidate rejected' : 'Reject and remove',
+      rejectCandidate: function () { if (s.rejected) return; logActivity({ type: 'status', tone: 'error', icon: 'contractX', title: 'Candidate rejected' }); set({ rejected: true }); },
+      tasksOpen: !!s.tasksOpen, tasksOpenStr: String(!!s.tasksOpen),
+      tasksBtnBg: s.tasksOpen ? '#F2F4F7' : 'transparent',
+      toggleTasksPanel: function () { set(Object.assign({}, closeAll, { tasksOpen: !s.tasksOpen })); },
+      addTaskFromPanel: function () { set(Object.assign({}, closeAll, { tab: 'tasks' })); },
+      openTaskCount: openTasks.length, hasOpenTasks: openTasks.length > 0, noOpenTasks: openTasks.length === 0,
+      panelMine: panelTab === 'mine', panelAssigned: panelTab === 'assigned',
+      panelTabs: [{ key: 'mine', label: 'My tasks' }, { key: 'assigned', label: 'Assigned tasks' }].map(function (pt) {
+        var on = panelTab === pt.key;
+        return { label: pt.label, selStr: String(on), line: on ? '#101828' : 'transparent', color: on ? '#101828' : '#667085', pick: function () { set({ panelTab: pt.key }); } };
+      }),
+      panelTasks: openTasks.map(function (t, i) {
+        return { title: t.title, desc: t.desc, company: t.company || '', aria: 'Mark ' + t.title + ' as done', border: i ? '1px solid #F2F4F7' : 'none', toggle: function () { toggleTask(t); } };
+      }),
+      tabs: tabDefs.map(function (tb) {
+        var on = s.tab === tb.key;
+        return { label: tb.label, hasCount: tb.count !== null, count: tb.count, selStr: String(on), weight: on ? '600' : '400', color: on ? '#101828' : '#475467', line: on ? '#101828' : 'transparent', pick: function () { set(Object.assign({}, closeAll, { tab: tb.key })); } };
+      }),
+      isProfile: s.tab === 'profile', isTasks: s.tab === 'tasks', isNotes: s.tab === 'notes', isActivity: s.tab === 'activity',
+
+      showCompleted: s.showCompleted,
+      onShowCompleted: function (ev) { set({ showCompleted: ev.target.checked }); },
+      noTasks: shownTasks.length === 0,
+      taskRows: shownTasks.map(function (t) {
+        return { title: t.title, desc: t.desc, company: t.company || '', done: t.done, aria: 'Mark ' + t.title + (t.done ? ' as not done' : ' as done'), strike: t.done ? 'line-through' : 'none', titleColor: t.done ? '#667085' : '#101828', toggle: function () { toggleTask(t); } };
+      }),
+      taskTitle: s.taskTitle, taskDesc: s.taskDesc,
+      onTaskTitle: function (ev) { set({ taskTitle: ev.target.value }); },
+      onTaskDesc: function (ev) { set({ taskDesc: ev.target.value }); },
+      taskDisabled: !s.taskTitle.trim(),
+      taskBtnStyle: s.taskTitle.trim() ? 'background: #F8E965; color: #101828;' : 'background: #F2F4F7; color: #98A2B3; cursor: default;',
+      saveTask: function () {
+        var title = s.taskTitle.trim();
+        if (!title) return;
+        var task = { id: 't' + Date.now(), title: title, desc: s.taskDesc.trim(), company: '', done: false };
+        set({ tasks: s.tasks.concat([task]), taskTitle: '', taskDesc: '' });
+      },
+
+      noNotes: s.notes.length === 0,
+      noteRows: s.notes.slice().sort(function (a, b) { return (b.date + b.time).localeCompare(a.date + a.time); }).map(function (n) {
+        return { author: n.author, text: n.text, initials: initialsOf(n.author), avatarStyle: avatarStyle(n.author), when: 'At ' + n.time + ' on ' + fullDate(n.date) };
+      }),
+      noteText: s.noteText,
+      onNoteText: function (ev) { set({ noteText: ev.target.value }); },
+      noteDisabled: !s.noteText.trim(),
+      noteBtnStyle: s.noteText.trim() ? 'background: #F8E965; color: #101828;' : 'background: #F2F4F7; color: #98A2B3; cursor: default;',
+      saveNote: function () {
+        var text = s.noteText.trim();
+        if (!text) return;
+        var note = { id: 'n' + Date.now(), author: 'Las Sabir', text: text, date: TODAY, time: nowTime() };
+        set({ notes: s.notes.concat([note]), noteText: '' });
+      },
+
+      typeOpen: s.typeOpen, typeOpenStr: String(s.typeOpen),
+      toggleTypeMenu: function () { set(Object.assign({}, closeAll, { typeOpen: !s.typeOpen })); },
+      clearTypes: function () { set({ types: [] }); },
+      typeGroups: typeGroups,
+      typeRing: s.typeOpen ? '0 0 0 4px rgba(152,162,179,0.14)' : 'none',
+      dateRing: s.dateOpen ? '0 0 0 4px rgba(152,162,179,0.14)' : 'none',
+      userRing: s.userOpen ? '0 0 0 4px rgba(152,162,179,0.14)' : 'none',
+      typeChevron: s.typeOpen ? '180deg' : '0deg',
+      userChevron: s.userOpen ? '180deg' : '0deg',
+      typeBadge: s.types.length ? s.types.length + '/' + TYPES.length : 'All',
+
+      userOpen: s.userOpen, userOpenStr: String(s.userOpen),
+      toggleUserMenu: function () { set(Object.assign({}, closeAll, { userOpen: !s.userOpen, userQuery: '' })); },
+      yes: true,
+      userQuery: s.userQuery || '',
+      onUserQuery: function (ev) { set({ userQuery: ev.target.value }); },
+      noUsers: userOpts.length === 0,
+      userLabel: s.user === 'all' ? 'All users' : s.user,
+      userLabelColor: s.user === 'all' ? '#344054' : '#101828',
+      userOptions: userOpts,
+      _unused: ['all'].map(function (u) {
+        return { label: u === 'all' ? 'All users' : u, initials: u === 'all' ? '' : initialsOf(u), avatarStyle: u === 'all' ? 'background: transparent;' : avatarStyle(u), selected: s.user === u, selStr: String(s.user === u), pick: function () { set({ user: u, userOpen: false }); } };
+      }),
+
+      dateOpen: s.dateOpen, dateOpenStr: String(s.dateOpen),
+      dateLabel: s.from ? (s.to && s.to !== s.from ? dmy(s.from) + ' – ' + dmy(s.to) : dmy(s.from)) : 'Date',
+      dateLabelColor: s.from ? '#101828' : '#344054',
+      openDate: function () {
+        if (s.dateOpen) { set({ dateOpen: false }); return; }
+        var last = monthShift(TODAY.slice(0, 7), -1);
+        set(Object.assign({}, closeAll, { dateOpen: true, draftFrom: s.from, draftTo: s.to, view: s.from && s.from.slice(0, 7) < last ? s.from.slice(0, 7) : last }));
+      },
+      cancelDate: function () { set({ dateOpen: false }); },
+      applyDate: function () { if (s.draftFrom) set({ from: s.draftFrom, to: s.draftTo || s.draftFrom, dateOpen: false }); },
+      applyDisabled: !s.draftFrom,
+      applyStyle: s.draftFrom ? 'background: #F8E965; color: #101828;' : 'background: #F2F4F7; color: #98A2B3; cursor: default;',
+      draftLabel: !s.draftFrom ? 'Select a date or range' : (!s.draftTo ? dmy(s.draftFrom) + ' (pick an end date for a range)' : (s.draftTo === s.draftFrom ? dmy(s.draftFrom) : dmy(s.draftFrom) + ' – ' + dmy(s.draftTo))),
+      prevMonth: function () { set({ view: monthShift(s.view, -1) }); },
+      nextMonth: function () { if (monthShift(s.view, 1) < TODAY.slice(0, 7)) set({ view: monthShift(s.view, 1) }); },
+      nextDisabled: monthShift(s.view, 1) >= TODAY.slice(0, 7),
+      nextOpacity: monthShift(s.view, 1) >= TODAY.slice(0, 7) ? '0.3' : '1',
+      weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+      months: [s.view, monthShift(s.view, 1)].map(function (ym, i) {
+        var mm = buildMonth(ym, s.draftFrom, s.draftTo, function (iso) {
+          if (!s.draftFrom || s.draftTo) set({ draftFrom: iso, draftTo: '' });
+          else if (iso < s.draftFrom) set({ draftFrom: iso, draftTo: s.draftFrom });
+          else set({ draftTo: iso });
+        });
+        mm.showPrev = i === 0; mm.padPrev = i !== 0; mm.showNext = i === 1; mm.padNext = i !== 1;
+        return mm;
+      }),
+
+      hasFilters: hasFilters,
+      status: status,
+      statusOpen: !!s.statusOpen, statusOpenStr: String(!!s.statusOpen),
+      statusRing: s.statusOpen ? '0 0 0 4px rgba(152,162,179,0.14)' : 'none',
+      statusChevron: s.statusOpen ? '180deg' : '0deg',
+      toggleStatus: function () { set(Object.assign({}, closeAll, { statusOpen: !s.statusOpen })); },
+      statusOptions: STATUSES.map(function (st) {
+        var sel = st === status;
+        return { label: st, selected: sel, selStr: String(sel), bg: sel ? 'background: #F9FAFB;' : 'background: transparent;', pick: function () {
+          if (!sel) {
+            var now = new Date();
+            DATA.push({ id: 'n' + now.getTime(), seq: -now.getTime(), date: TODAY, time: pad(now.getHours()) + ':' + pad(now.getMinutes()), type: 'status', tone: 'warning', icon: 'status', title: 'Status changed', actor: 'Las Sabir', chips: [chip('status', st, status)] });
+          }
+          set({ status: st, statusOpen: false });
+        } };
+      }),
+      navClass: s.navCollapsed ? 'pm-collapsed' : '',
+      navW: s.navCollapsed ? '68px' : '240px',
+      navChevron: s.navCollapsed ? '180deg' : '0deg',
+      navLabel: s.navCollapsed ? 'Expand menu' : 'Collapse menu',
+      navExpandedStr: String(!s.navCollapsed),
+      toggleNav: function () { set({ navCollapsed: !s.navCollapsed }); },
+      summary: 'Showing ' + filtered.length + ' of ' + DATA.length + ' activities',
+      clearAll: function () { set(Object.assign({}, DEFAULTS, closeAll, { draftFrom: '', draftTo: '' })); },
+      noResults: filtered.length === 0,
+      days: days
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate Activity Log</title>
+<link rel="stylesheet" href="assets/ds/powermatch/colors_and_type.css">
+<style>
+  body { margin: 0; background: #F9FAFB; }
+  main { max-width: 960px; margin: 0 auto; padding: 56px 16px 80px; }
+  h1 { margin: 0 0 8px; }
+  p.lead { margin: 0 0 32px; color: #475467; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { display: flex; flex-direction: column; gap: 8px; height: 100%; box-sizing: border-box; padding: 20px; background: #FFFFFF; border: 1px solid #EAECF0; border-radius: 12px; text-decoration: none; color: #101828; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+  .card:hover { border-color: #E6D84E; box-shadow: 0 0 0 4px rgba(248,233,101,.35); }
+  .card:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(152,162,179,.4); }
+  .tag { align-self: flex-start; padding: 2px 10px; border-radius: 9999px; background: #FEFCE9; border: 1px solid #F8E965; color: #7A6B0C; font: 500 12px/18px Inter, sans-serif; }
+  .name { font: 600 16px/24px Inter, sans-serif; }
+  .src { margin-top: auto; font: 400 12px/18px ui-monospace, Menlo, monospace; color: #667085; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Candidate Activity Log</h1>
+  <p class="lead">6 design versions of the candidate Activity tab. Each opens as a working, interactive page.</p>
+  <ul>
+      <li><a class="card" href="versions/v1.html"><span class="tag">Version 1</span><span class="name">Internal profile – Activity tab</span><span class="src">src/Main.dc.html</span></a></li>
+      <li><a class="card" href="versions/v2.html"><span class="tag">Version 2</span><span class="name">Milestones + timeline</span><span class="src">src/Activity-v2.dc.html</span></a></li>
+      <li><a class="card" href="versions/v3.html"><span class="tag">Version 3</span><span class="name">Grouped periods + detail cards</span><span class="src">src/Activity-v3.dc.html</span></a></li>
+      <li><a class="card" href="versions/v4.html"><span class="tag">Version 4</span><span class="name">Type bar + date separator filter</span><span class="src">src/Activity-v4.dc.html</span></a></li>
+      <li><a class="card" href="versions/v5.html"><span class="tag">Version 5</span><span class="name">Three-column profile</span><span class="src">src/Activity-v5.dc.html</span></a></li>
+      <li><a class="card" href="versions/v6.html"><span class="tag">Version 6</span><span class="name">Schedule style with status badges</span><span class="src">src/Activity-v6.dc.html</span></a></li>
+  </ul>
+</main>
+</body>
+</html>

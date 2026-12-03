@@ -1,0 +1,69 @@
+/* Shared card chrome for preview/*.html cards. Each card is laid out
+   borderless on a transparent background — the Design System tab adds
+   its own frame around them. */
+
+@import url("../colors_and_type.css");
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--pm-white);
+  color: var(--pm-fg-1);
+  font-family: var(--pm-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row { display: flex; flex-direction: row; }
+.col { display: flex; flex-direction: column; }
+.gap-1 { gap: 4px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.gap-5 { gap: 20px; }
+.gap-6 { gap: 24px; }
+.center { align-items: center; }
+.between { justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+
+.mono { font-family: var(--pm-font-mono); font-size: 11px; }
+.muted { color: var(--pm-fg-4); }
+
+.swatch {
+  flex: 1;
+  height: 76px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px 12px;
+  border: 1px solid var(--pm-border-subtle);
+  position: relative;
+}
+.swatch .name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pm-fg-1);
+}
+.swatch .hex {
+  font-family: var(--pm-font-mono);
+  font-size: 11px;
+  color: var(--pm-fg-4);
+}
+.swatch.dark .name { color: #fff; }
+.swatch.dark .hex { color: rgba(255,255,255,0.7); }
+
+.token-name {
+  font-family: var(--pm-font-mono);
+  font-size: 11px;
+  color: var(--pm-fg-4);
+}
